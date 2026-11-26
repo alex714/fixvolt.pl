@@ -1,178 +1,248 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Naprawa Falowników, Magazynów Energii BESS i Stacji EV | FixVolt Wrocław</title>
-    <meta name="description" content="Specjalistyczny serwis elektroniki mocy FixVolt we Wrocławiu. Naprawa inwerterów PV (Deye, Sofar, Growatt, Huawei), magazynów energii BESS, modułów stacji ładowania EV oraz zasilaczy UPS. Komponentowy serwis IGBT/SMPS. Obsługa całej Polski przez InPost!">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #050505;
-            --accent: #111111;
-            --text: #f0f0f0;
-            --gold: #ffb700;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: 'JetBrains Mono', monospace;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-        header {
-            padding: 60px 20px;
-            text-align: center;
-            border-bottom: 1px solid #222;
-        }
-        .brand {
-            font-size: clamp(36px, 8vw, 72px);
-            font-weight: 900;
-            color: var(--gold);
-            margin: 0;
-            letter-spacing: 2px;
-        }
-        .tagline {
-            font-size: clamp(14px, 3vw, 20px);
-            font-weight: 700;
-            margin-top: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #fff;
-        }
-        .special-badge {
-            background: var(--gold);
-            color: #000;
-            padding: 2px 8px;
-            font-size: 12px;
-            font-weight: 900;
-            border-radius: 4px;
-            display: inline-block;
-            vertical-align: middle;
-            margin-left: 5px;
-        }
-        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .card { background: var(--accent); padding: 30px; border-left: 3px solid #333; transition: 0.3s; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
-        .card:hover { border-left-color: var(--gold); background: #0a0a0a; transform: translateX(10px); }
-        .card h3 { color: var(--gold); text-transform: uppercase; margin-top: 0; font-size: 20px; }
-        .card p { flex-grow: 1; margin-bottom: 0; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixVolt — Serwis Elektroniki Mocy, Falowników i BESS | Wrocław</title>
+  <meta name="description" content="Diagnostyka i naprawa elektroniki mocy we Wrocławiu: falowniki PV, magazyny energii BESS i BMS, moduły ładowarek EV, zasilacze UPS oraz sterowniki kotłów." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2434;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: #263246;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+      gap: 16px;
+    }
+    .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.4px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #0b0f17; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); }
 
-        .cta-section { background: var(--gold); color: #000; padding: 80px 20px; text-align: center; }
-        .btn-wrapper { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 30px; }
+    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { color: var(--muted); max-width: 720px; font-size: 1.08rem; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-        /* GŁÓWNY PRZYCISK - EMAIL */
-        .main-btn-mail { background: #000; color: var(--gold); padding: 25px 50px; font-size: clamp(16px, 4vw, 26px); font-weight: 900; text-decoration: none; display: inline-block; box-shadow: 10px 10px 0px rgba(0,0,0,0.2); transition: 0.2s; border: none; cursor: pointer; min-width: 320px; text-transform: uppercase; }
-        .main-btn-mail:hover { transform: translate(-3px, -3px); box-shadow: 15px 15px 0px rgba(0,0,0,0.3); background: #111; }
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.65rem; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; max-width: 700px; }
 
-        /* TELEFON */
-        .sub-link-tel { color: #000; font-size: 22px; font-weight: 900; text-decoration: none; border-bottom: 3px solid #000; transition: 0.2s; margin-top: 5px; }
-        .sub-link-tel:hover { opacity: 0.7; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--ok);
+      font-weight: 600;
+    }
 
-        footer { padding: 60px 20px; text-align: center; opacity: 0.9; font-size: 14px; color: #888; border-top: 1px solid #222; background: #000; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1100px; margin: 0 auto; text-align: left; }
-        .footer-item h4 { color: var(--gold); margin-bottom: 10px; text-transform: uppercase; }
-        .footer-item a { color: #fff; text-decoration: none; }
-        .footer-item a:hover { color: var(--gold); }
-    </style>
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .step-num {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 6px; }
+    footer { padding: 28px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">FIX<span>VOLT</span>.PL</a>
+      <nav class="nav-links">
+        <a href="#uslugi">Zakres napraw</a>
+        <a href="#proces">Jak działamy</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="tel:+48605697548" class="btn btn-primary">+48 605 697 548</a>
+    </div>
+  </header>
 
-    <header>
-        <h1 class="brand">FIXVOLT</h1>
-        <div class="tagline">NAPRAWA INWERTERÓW, MAGAZYNÓW ENERGII BESS I ELEKTRONIKI MOCY</div>
-        <p style="max-width: 800px; margin: 30px auto; font-style: italic; color: #888;">
-            "Specjalistyczny serwis elektroniki mocy. Naprawiamy inwertery hybrydowe, magazyny energii oraz przemysłowe układy zasilania na poziomie komponentów. Szybka diagnoza, rzetelna naprawa i pełna gwarancja."
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Wrocław • Naprawa na poziomie komponentów</span>
+        <h1>Elektronika mocy, falowniki i magazyny energii bez wymiany całych bloków</h1>
+        <p>
+          Diagnozujemy i naprawiamy uszkodzone moduły energoelektroniczne: falowniki PV, płyty BMS
+          i magazyny energii BESS, moduły mocy ładowarek EV, zasilacze UPS oraz sterowniki kotłów.
+          Praca pod mikroskopem, pomiary, odczyt pamięci/MCU oraz wysyłka kurierska z całej Polski.
         </p>
-    </header>
+        <div class="hero-actions">
+          <a href="tel:+48605697548" class="btn btn-primary">Zadzwoń: +48 605 697 548</a>
+          <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-secondary">Napisz: FixVoltWroc@gmail.com</a>
+        </div>
+      </div>
+    </section>
 
-    <div class="container">
+    <section id="uslugi">
+      <div class="container">
+        <h2>Specjalizacja w elektronice mocy</h2>
+        <p class="section-sub">
+          Zamiast wymieniać drogi blok w całości, lokalizujemy zwarcia, uszkodzone stopnie mocy,
+          sterowanie bramek, przetwornice zasilania oraz błędy na płytach głównych i BMS.
+        </p>
         <div class="grid">
-            <div class="card">
-                <h3>Serwis Komponentowy (IGBT / SMPS)</h3>
-                <p>Wymiana modułów IGBT, tranzystorów MOSFET oraz naprawa zasilaczy impulsowych (SMPS) i układów sterowania. Ratujemy sprzęt po przepięciach, burzach i skokach napięcia w sieci.</p>
-            </div>
-            
-            <div class="card">
-                <h3>Błąd Deye F56 / F13 <span class="special-badge">HOT</span></h3>
-                <p>Specjalistyczne usuwanie błędów DC Bus High (F56) oraz Overcurrent (F13) w inwerterach hybrydowych. Konfiguracja i optymalizacja systemów.</p>
-            </div>
-            
-            <div class="card">
-                <h3>Magazyny Energii BESS & BMS <span class="special-badge">PRO</span></h3>
-                <p>Diagnostyka i naprawa systemów BESS (Sofar Amass, Deye, Pylontech). Wykrywanie błędów komunikacji CAN/RS485, balansowanie cel oraz naprawa płyt BMS.</p>
-            </div>
-            
-            <div class="card">
-                <h3>Stacje Ładowania EV (Moduły DC)</h3>
-                <p>Serwis wysokonapięciowych modułów mocy w szybkich ładowarkach samochodowych (DC Fast Chargers). Naprawa prostowników i przetwornic mocy.</p>
-            </div>
-
-            <div class="card">
-                <h3>Błędy Izolacji (ISO)</h3>
-                <p>Profesjonalne wykrywanie i naprawa błędów upływności doziemnej w urządzeniach Huawei, Sofar, Growatt, Solis i innych.</p>
-            </div>
-            
-            <div class="card">
-                <h3>Zasilacze Awaryjne UPS</h3>
-                <p>Serwis przemysłowych zasilaczy UPS i falowników komercyjnych. Naprawa torów zasilania, układów ładowania i automatyki przełączającej.</p>
-            </div>
-            
-            <div class="card">
-                <h3>Serwis Wysyłkowy (Polska)</h3>
-                <p>Obsługa całej Polski przez <strong>Paczkomaty InPost</strong> oraz kurierów. Ekspresowa diagnoza urządzenia w 48h od dostarczenia do warsztatu we Wrocławiu.</p>
-            </div>
-            
-            <div class="card">
-                <h3>Ekspertyzy Ubezpieczeniowe</h3>
-                <p>Przygotowujemy profesjonalną dokumentację, protokoły uszkodzeń i kosztorysy napraw dla firm ubezpieczeniowych po szkodach burzowych.</p>
-            </div>
+          <div class="card">
+            <h3>Falowniki fotowoltaiczne (PV)</h3>
+            <p>Naprawa stopni DC/DC i DC/AC, zasilaczy pomocniczych, driverów, pomiarów oraz komunikacji na płytach sterujących i mocy.</p>
+            <span class="tag">Diagnostyka • Rework SMD/BGA</span>
+          </div>
+          <div class="card">
+            <h3>Magazyny energii BESS i płyty BMS</h3>
+            <p>Weryfikacja torów pomiarowych, balansowania, kluczy wykonawczych, zasilania oraz odczyt/analiza pamięci i MCU.</p>
+            <span class="tag">LV / HV • Pomiary i testy</span>
+          </div>
+          <div class="card">
+            <h3>Ładowarki EV i przemysłowe UPS</h3>
+            <p>Naprawa modułów mocy, prostowników, przetwornic, układów zabezpieczeń i bloków sterowania po przepięciach lub przegrzaniu.</p>
+            <span class="tag">Wrocław • Wysyłka paczkomat / kurier</span>
+          </div>
+          <div class="card">
+            <h3>Sterowniki kotłów i elektronika przemysłowa</h3>
+            <p>Naprawa płyt kotłów grzewczych, przetwornic, odtwarzanie ścieżek PCB, lutowanie drobnych elementów pod mikroskopem.</p>
+            <span class="tag">Naprawa komponentowa</span>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section id="proces">
+      <div class="container">
+        <h2>Jak wygląda przyjęcie i naprawa</h2>
+        <p class="section-sub">Możesz podjechać we Wrocławiu albo wysłać sam moduł/płytę do warsztatu.</p>
+        <div class="steps">
+          <div class="card">
+            <div class="step-num">1</div>
+            <h3>Opis usterki i zdjęcia</h3>
+            <p>Dzwonisz lub piszesz na e-mail: podajesz model, objawy, kody błędów i wysyłasz wyraźne zdjęcia płyty/modułu.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">2</div>
+            <h3>Dostawa do warsztatu</h3>
+            <p>Odbiór we Wrocławiu lub wysyłka kurierem / paczkomatem (np. InPost) samego modułu bez demontażu całej szafy.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">3</div>
+            <h3>Diagnostyka i wycena</h3>
+            <p>Sprawdzamy szyny zasilania, półprzewodniki mocy, sterowanie i komunikację, po czym ustalamy dalsze kroki.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">4</div>
+            <h3>Naprawa i odesłanie</h3>
+            <p>Wymiana uszkodzonych elementów, kontrola wizualna i pomiarowa po naprawie oraz odesłanie gotowego modułu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-details">
+            <h2>Kontakt — Wrocław / wysyłka w całej Polsce</h2>
+            <p class="section-sub" style="margin-bottom: 4px;">
+              Szybki kontakt telefoniczny lub mailowy w sprawach napraw elektroniki mocy i wysyłki modułów.
+            </p>
+            <strong>Telefon: <a href="tel:+48605697548">+48 605 697 548</a></strong>
+            <strong>E-mail: <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a></strong>
+          </div>
+          <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-primary">Wyślij zapytanie</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      FixVolt.pl • Wrocław • FixVoltWroc@gmail.com • Elektronika mocy, falowniki, BESS, EV, UPS
     </div>
-
-    <div class="cta-section">
-        <h2 style="margin: 0; text-transform: uppercase;">Zgłoś awarię do serwisu</h2>
-        <p style="font-weight: bold; margin-top: 10px;">Wyślij zdjęcie błędu i tabliczki znamionowej (Preferowane):</p>
-        
-        <div class="btn-wrapper">
-            <a href="mailto:m.paprocki@onet.eu" class="main-btn-mail">E-MAIL: m.paprocki@onet.eu</a>
-            <p style="margin-top: 20px; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px;">Kontakt telefoniczny (Wyjątkowo):</p>
-            <a href="tel:+48605697548" class="sub-link-tel">TEL: 605 697 548</a>
-        </div>
-
-        <p style="margin-top: 40px; font-weight: 900; font-size: 1.1rem; text-transform: uppercase;">Marek Paprocki — Obsługa Techniczna</p>
-        <p style="opacity: 0.8; font-weight: bold;">ul. Sokolnicza 7 lok. 17, Wrocław</p>
-    </div>
-
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-item">
-                <h4>Kontakt</h4>
-                FixVolt Serwis<br>
-                Email: <a href="mailto:m.paprocki@onet.eu">m.paprocki@onet.eu</a><br>
-                Tel: <a href="tel:+48605697548">605 697 548</a><br>
-                Pn - Pt: 09:00 - 17:00
-            </div>
-            <div class="footer-item">
-                <h4>Lokalizacja</h4>
-                ul. Sokolnicza 7 lok. 17<br>
-                53-676 Wrocław<br>
-                Dolny Śląsk, Polska
-            </div>
-            <div class="footer-item">
-                <h4>Zakres Usług</h4>
-                Inwertery PV & Hybrydy<br>
-                Magazyny energii BESS & EV<br>
-                Przemysłowa elektronika mocy
-            </div>
-        </div>
-        <div style="margin-top: 40px; border-top: 1px solid #222; padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
-            © 2026 FIXVOLT WROCŁAW. WSZYSTKIE PRAWA ZASTRZEŻONE.
-        </div>
-    </footer>
-
+  </footer>
 </body>
 </html>
