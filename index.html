@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FixVolt — Serwis Elektroniki Mocy, Falowników i BESS | Wrocław</title>
-  <meta name="description" content="Diagnostyka i naprawa elektroniki mocy we Wrocławiu: falowniki PV, magazyny energii BESS i BMS, moduły ładowarek EV, zasilacze UPS oraz sterowniki kotłów." />
+  <title>FixVolt — Serwis Elektroniki Mocy, Falowników PV i BESS/BMS | Wrocław</title>
+  <meta name="description" content="Diagnostyka i naprawa elektroniki mocy we Wrocławiu: błędy falowników PV i BMS (F56, BMS communication, ISO), magazyny energii BESS, ładowarki EV, UPS oraz sterowniki kotłów." />
   <style>
     :root {
       --bg: #0b0f17;
       --surface: #131a26;
-      --surface-2: #1a2434;
+      --surface-2: #192232;
       --text: #eef2f7;
       --muted: #9aa7b8;
       --accent: #f59e0b;
       --accent-hover: #d97706;
       --border: #263246;
       --ok: #22c55e;
+      --warn: #f97316;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
@@ -25,70 +27,80 @@
       line-height: 1.55;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
     header {
       border-bottom: 1px solid var(--border);
-      background: rgba(11, 15, 23, 0.92);
+      background: rgba(11, 15, 23, 0.94);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      backdrop-filter: blur(8px);
     }
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 68px;
-      gap: 16px;
+      min-height: 68px;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 8px 0;
     }
-    .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.4px; }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.4px; }
     .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; color: var(--muted); }
     .nav-links a:hover { color: var(--text); }
+
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       border: 1px solid transparent;
       cursor: pointer;
+      transition: 0.15s ease;
     }
     .btn-primary { background: var(--accent); color: #0b0f17; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
     .btn-secondary:hover { border-color: var(--accent); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 6px; }
 
-    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 52px 0 42px; border-bottom: 1px solid var(--border); }
     .badge {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       background: rgba(245, 158, 11, 0.14);
       color: var(--accent);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      margin-bottom: 16px;
+      margin: 6px 0 14px;
     }
-    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.15; margin-bottom: 16px; }
-    .hero p { color: var(--muted); max-width: 720px; font-size: 1.08rem; margin-bottom: 28px; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 780px; font-size: 1.03rem; margin-bottom: 24px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.65rem; margin-bottom: 10px; }
-    .section-sub { color: var(--muted); margin-bottom: 28px; max-width: 700px; }
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.55rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 780px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
     .tag {
       display: inline-block;
       margin-top: 12px;
@@ -97,126 +109,595 @@
       font-weight: 600;
     }
 
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .step-num {
-      display: inline-flex;
-      width: 30px;
-      height: 30px;
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
       align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 10px;
     }
+    .search-input {
+      flex: 1 1 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b0f17;
+      border-color: var(--accent);
+    }
+
+    .codes-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .code-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .code-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .code-badge {
+      background: rgba(249, 115, 22, 0.16);
+      color: var(--warn);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .system-label { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .code-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .code-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .code-cause { font-size: 0.85rem; color: var(--text); }
+    .code-cause span { color: var(--muted); }
 
     .contact-box {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px;
+      padding: 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
     }
-    .contact-details { display: flex; flex-direction: column; gap: 6px; }
-    footer { padding: 28px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    .contact-lines { display: flex; flex-direction: column; gap: 6px; word-break: break-word; }
+    footer { padding: 26px 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
 
-    @media (max-width: 680px) {
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
       .nav-links { display: none; }
+      .grid-4, .codes-list { grid-template-columns: 1fr; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://fixvolt.pl/#business",
+        "name": "FixVolt.pl",
+        "url": "https://fixvolt.pl/",
+        "telephone": "+48605697548",
+        "email": "FixVoltWroc@gmail.com",
+        "description": "Serwis elektroniki mocy we Wrocławiu oraz wysyłkowo w całej Polsce: naprawa falowników PV, magazynów energii BESS i płyt BMS, ładowarek EV, UPS i sterowników kotłów.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Wrocław",
+          "addressRegion": "Dolnośląskie",
+          "addressCountry": "PL"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Wrocław"
+          },
+          {
+            "@type": "Country",
+            "name": "Poland"
+          }
+        ],
+        "knowsAbout": [
+          "Naprawa falowników PV",
+          "Naprawa BMS i magazynów energii BESS",
+          "Błąd F56",
+          "Błąd F13",
+          "Błąd BMS communication",
+          "Błąd ISO",
+          "Naprawa ładowarek EV",
+          "Naprawa zasilaczy UPS",
+          "Naprawa sterowników kotłów"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://fixvolt.pl/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Co oznacza błąd F13 (Overcurrent) w falowniku Deye i kiedy wymaga naprawy płytki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Błąd F13 oznacza przekroczenie prądu (najczęściej AC Overcurrent lub prąd stopnia mocy). Po wykluczeniu przeciążenia instalacji i błędów konfiguracji przyczyną bywa uszkodzenie czujników prądu (CT/Hall), sterowników bramek IGBT/MOSFET, samych kluczy mocy lub obwodów pomiarowych na płycie."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Co oznacza błąd F56 w falowniku PV i kiedy wymaga naprawy płytki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Błąd F56 dotyczy nieprawidłowych pomiarów lub przekroczeń po stronie DC (napięcie, prąd, szyna lub układ pomiarowy). Po wykluczeniu błędów konfiguracji stringów i instalacji DC przyczyną bywa uszkodzenie toru pomiarowego, dzielników, wzmacniaczy izolowanych lub elementów na płycie mocy/sterowania."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Jak diagnozować błąd BMS communication / brak komunikacji z baterią BESS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Błąd BMS communication oznacza utratę lub zakłócenie wymiany danych (np. CAN lub RS485) między falownikiem a BMS baterii. Po sprawdzeniu przewodów, terminacji, adresów i zasilania pakietu diagnozujemy transceivery CAN/RS485, układy zabezpieczeń portów, zasilanie izolowane oraz firmware/pamięć BMS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Co oznacza błąd ISO (niska rezystancja izolacji) i jak wygląda diagnostyka?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Błąd ISO wskazuje na zbyt niską rezystancję izolacji względem uziemienia/masy po stronie DC lub na torze detekcji izolacji. Po odłączeniu i sprawdzeniu strony DC (panele, okablowanie, złącza, zawilgocenie) weryfikujemy obwód pomiaru izolacji, przekaźniki/klucze oraz ewentualne upływności i korozję na PCB."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Co oznaczają błędy F18 i F20 w falowniku Deye od strony elektroniki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Błędy F18 i F20 wiążą się z przekroczeniem prądu (odpowiednio AC oraz DC/boost). Na poziomie płytki diagnozujemy klucze mocy IGBT/MOSFET, drivery bramek, czujniki/boczniki prądu oraz obwody pomiarowe i zasilania."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Co oznaczają błędy F24, F26 i F58 w systemach Deye i BMS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "F24 dotyczy upływności/izolacji DC, F26 — szyny DC (Bus), a F58 — komunikacji lub stanu BMS. Weryfikujemy obwody pomiaru i kondensatory DC-link, transceivery CAN/RS485, elementy ochronne oraz pamięć i MCU."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header>
     <div class="container nav">
       <a href="#" class="brand">FIX<span>VOLT</span>.PL</a>
       <nav class="nav-links">
+        <a href="#deye-bms">Deye &amp; BMS</a>
+        <a href="#kody">Kody błędów</a>
         <a href="#uslugi">Zakres napraw</a>
-        <a href="#proces">Jak działamy</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
-      <a href="tel:+48605697548" class="btn btn-primary">+48 605 697 548</a>
+      <a href="tel:+48605697548" class="btn btn-primary btn-sm">+48 605 697 548</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="container">
-        <span class="badge">Wrocław • Naprawa na poziomie komponentów</span>
-        <h1>Elektronika mocy, falowniki i magazyny energii bez wymiany całych bloków</h1>
+        <div class="badge">Wrocław • Naprawa na poziomie komponentów</div>
+        <h1>Kody błędów i naprawa elektroniki mocy: falowniki PV, BESS/BMS, EV, UPS i kotły</h1>
         <p>
-          Diagnozujemy i naprawiamy uszkodzone moduły energoelektroniczne: falowniki PV, płyty BMS
-          i magazyny energii BESS, moduły mocy ładowarek EV, zasilacze UPS oraz sterowniki kotłów.
-          Praca pod mikroskopem, pomiary, odczyt pamięci/MCU oraz wysyłka kurierska z całej Polski.
+          Diagnozujemy i naprawiamy uszkodzone moduły energoelektroniczne: falowniki PV, magazyny energii BESS i płyty BMS,
+          moduły ładowarek EV, zasilacze UPS oraz sterowniki kotłów. Pomiary, praca pod mikroskopem, odczyt pamięci/MCU,
+          odbioru osobistego we Wrocławiu oraz wysyłki z całej Polski.
         </p>
         <div class="hero-actions">
-          <a href="tel:+48605697548" class="btn btn-primary">Zadzwoń: +48 605 697 548</a>
-          <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-secondary">Napisz: FixVoltWroc@gmail.com</a>
+          <a href="#deye-bms" class="btn btn-primary">Kody błędów Deye i BMS</a>
+          <a href="#kody" class="btn btn-secondary">Wyszukiwarka kodów</a>
+          <a href="tel:+48605697548" class="btn btn-secondary">+48 605 697 548</a>
+          <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-secondary">FixVoltWroc@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="deye-bms">
+      <div class="container">
+        <h2>Popularne kody błędów Deye i BMS — przyczyny na poziomie płytki</h2>
+        <p class="section-sub">
+          Najczęstsze usterki zgłaszane przy falownikach Deye oraz magazynach energii i płytach BMS — objawy, typowe źródła problemu i zakres weryfikacji na poziomie komponentów.
+        </p>
+        <div class="codes-list">
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F13</span>
+              <span class="system-label">Deye / Falowniki PV • Overcurrent</span>
+            </div>
+            <h3>Błąd F13 — Overcurrent (przekroczenie prądu)</h3>
+            <p>Falownik zgłasza przekroczenie prądu (najczęściej po stronie AC lub w stopniu mocy), zatrzymuje pracę lub ogranicza moc.</p>
+            <div class="code-cause"><span>Typowe przyczyny i weryfikacja:</span> sprawdzenie obciążenia i konfiguracji, a następnie diagnostyka czujników prądu (CT/Hall), driverów bramek, IGBT/MOSFET oraz obwodów pomiarowych na płycie mocy.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F56</span>
+              <span class="system-label">Deye / Falowniki PV • Strona DC / Pomiary</span>
+            </div>
+            <h3>Błąd F56 — przekroczenie / błąd pomiaru po stronie DC</h3>
+            <p>Falownik zatrzymuje generację lub wyłącza się po stronie DC, sygnalizując nieprawidłowe parametry napięcia, prądu lub toru pomiarowego DC.</p>
+            <div class="code-cause"><span>Typowe przyczyny i weryfikacja:</span> weryfikacja napięcia/prądu stringów i instalacji DC, a następnie diagnostyka dzielników pomiarowych, wzmacniaczy izolowanych, obwodów zasilania i stopni mocy na płycie.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">BMS communication</span>
+              <span class="system-label">Deye / Magazyny BESS &amp; BMS • CAN / RS485</span>
+            </div>
+            <h3>Błąd BMS communication — brak lub utrata łączności z BMS</h3>
+            <p>Falownik nie widzi baterii, zrywa komunikację z BMS lub blokuje pracę z magazynem energii, mimo że pakiet lub instalacja wykazują napięcie.</p>
+            <div class="code-cause"><span>Typowe przyczyny i weryfikacja:</span> sprawdzenie okablowania, magistrali CAN/RS485, ustawień protokołu i adresacji, a w razie awarii sprzętowej — diagnostyka transceiverów, elementów ochronnych, zasilania izolowanego oraz pamięci/MCU BMS.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">ISO</span>
+              <span class="system-label">Falowniki PV / Systemy DC • Izolacja</span>
+            </div>
+            <h3>Błąd ISO — niska rezystancja izolacji do masy / uziemienia</h3>
+            <p>System zgłasza zbyt niską rezystancję izolacji po stronie DC lub problem z detekcją izolacji przed załączeniem pracy.</p>
+            <div class="code-cause"><span>Typowe przyczyny i weryfikacja:</span> kontrola strony DC (okablowanie, złącza, puszki, wilgoć), a przy czystej instalacji — sprawdzenie obwodu pomiaru izolacji, kluczy/przekaźników oraz śladów zawilgocenia lub upływności na PCB.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">BMS / BESS Fault</span>
+              <span class="system-label">Płyty BMS • Pomiary, balansowanie, klucze</span>
+            </div>
+            <h3>Usterki płyt BMS i magazynów energii BESS</h3>
+            <p>Błędy pakietu bateryjnego, rozjazdy pomiarów napięć/temperatur, blokada załączania lub uszkodzenie płyty BMS po przepięciu albo zalaniu.</p>
+            <div class="code-cause"><span>Typowe przyczyny i weryfikacja:</span> pomiary torów pomiarowych i balansowania, weryfikacja kluczy wykonawczych i układów zabezpieczeń, naprawa uszkodzeń PCB, odczyt/analiza pamięci i MCU.</div>
+          </article>
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F18</span>
+              <span class="system-label">Deye / Falowniki PV • AC Overcurrent</span>
+            </div>
+            <h3>Błąd F18 — przekroczenie prądu AC / zwarcie wyjściowe</h3>
+            <p>Falownik zgłasza przekroczenie prądu po stronie AC lub w stopniu inwertera i rozłącza pracę z siecią.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> przebicie lub degradacja tranzystorów mocy (IGBT/MOSFET), uszkodzenie driverów bramek, czujników prądu (Hall/CT) lub obwodów detekcji na płycie mocy.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F20</span>
+              <span class="system-label">Deye / Falowniki PV • DC Overcurrent</span>
+            </div>
+            <h3>Błąd F20 — przekroczenie prądu DC / przetwornicy boost</h3>
+            <p>Występuje przy przeciążeniu lub zwarciu w gałęzi DC / przetwornicy podwyższającej (boost) przed szyną DC.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> uszkodzenie kluczy boost, diod/transoptorów/driverów, boczników lub wzmacniaczy pomiarowych prądu DC oraz zawilgocenie/zwarcie na PCB.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F24</span>
+              <span class="system-label">Deye / Falowniki PV • DC Insulation / Ground</span>
+            </div>
+            <h3>Błąd F24 — upływność do masy / zwarcie doziemne DC</h3>
+            <p>Sygnalizuje zbyt niską izolację względem uziemienia lub upływność w obwodach DC / detekcji izolacji.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> upływność lub korozja/wilgoć na PCB, uszkodzenie rezystorów/przekaźników lub elementów w torze pomiaru izolacji.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F26</span>
+              <span class="system-label">Deye / Falowniki PV • Bus / DC Link Imbalance</span>
+            </div>
+            <h3>Błąd F26 — nierównomierność / błąd szyny DC (Bus)</h3>
+            <p>Falownik wykrywa rozjazd napięć na szynie DC lub nieprawidłową pracę gałęzi DC-link.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> utrata pojemności lub zwarcie kondensatorów szyny DC, uszkodzenie dzielników pomiarowych, balansu szyny lub kluczy/driverów.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F35</span>
+              <span class="system-label">Deye / Falowniki PV • No AC Grid</span>
+            </div>
+            <h3>Błąd F35 — brak lub utrata napięcia sieci AC</h3>
+            <p>Urządzenie nie widzi prawidłowego napięcia/częstotliwości sieci AC na wejściu lub rozłącza pracę sieciową.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> uszkodzenie toru detekcji napięcia sieci (dzielniki, transoptory, komparatory/ADC), przekaźników AC lub obwodów zasilania.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F47</span>
+              <span class="system-label">Deye / Falowniki PV • AC Overvoltage</span>
+            </div>
+            <h3>Błąd F47 — zbyt wysokie napięcie sieci AC</h3>
+            <p>Falownik wyłącza się z powodu przekroczenia górnego progu napięcia AC na wejściu lub na pomiarze sieci.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> uszkodzenie gałęzi pomiaru napięcia AC, warystorów/zabezpieczeń przepięciowych (MOV/TVS) lub utrata kalibracji/zasilania toru pomiarowego.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">F58</span>
+              <span class="system-label">Deye / Falowniki PV • BMS / Battery Fault</span>
+            </div>
+            <h3>Błąd F58 — błąd komunikacji lub statusu baterii / BMS</h3>
+            <p>Problem z połączeniem z BMS, ramkami CAN/RS485 lub stanem zgłoszonym przez system bateryjny.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> uszkodzenie transceivera CAN/RS485, elementów ESD/TVS na porcie, przetwornicy izolowanej lub błędy pamięci/MCU na płycie sterującej/BMS.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">Cell UV / OV</span>
+              <span class="system-label">BMS / BESS • AFE &amp; Balansowanie</span>
+            </div>
+            <h3>BMS: Under-Voltage / Over-Voltage cel (UV / OV)</h3>
+            <p>BMS blokuje ładowanie lub rozładowanie pakietu z powodu przekroczenia progów napięcia pojedynczych ogniw.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> uszkodzenie układu AFE (np. pomiarowego ogniw), rezystorów/tranzystorów balansujących, filtrów RC na wejściach cel lub błąd konfiguracji/EEPROM.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">AFE / NTC Fault</span>
+              <span class="system-label">BMS / BESS • Pomiary napięć i temperatur</span>
+            </div>
+            <h3>BMS: błąd pomiaru AFE lub czujników NTC</h3>
+            <p>BMS zgłasza przekłamania temperatur lub napięć ogniw, zawiesza pomiary albo przechodzi w stan awaryjny.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> uszkodzenie układu AFE, zwarcia/korozja na złączach i filtrach wejściowych, uszkodzenie dzielników NTC lub błąd komunikacji SPI/I2C między AFE a MCU.</div>
+          </article>
+
+          <article class="code-card">
+            <div class="code-top">
+              <span class="code-badge">MOSFET / Precharge</span>
+              <span class="system-label">BMS / BESS • Klucze i wstępne ładowanie</span>
+            </div>
+            <h3>BMS: błąd kluczy charge/discharge lub obwodu precharge</h3>
+            <p>Brak załączenia wyjścia baterii, przegrzewanie sekcji mocy lub blokada po wykryciu zwarcia/przeciążenia.</p>
+            <div class="code-cause"><span>Przyczyny na poziomie płytki:</span> przebicie lub zwarcie kluczy MOSFET, uszkodzenie drivera/charge-pump, przepalenie rezystora/klucza precharge lub uszkodzenie bocznika/czujnika prądu.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kody">
+      <div class="container">
+        <h2>Wyszukiwarka kodów błędów i objawów</h2>
+        <p class="section-sub">
+          Filtruj po kategorii lub wpisz kod / słowo kluczowe (np. <strong>F56</strong>, <strong>BMS</strong>, <strong>ISO</strong>, <strong>F22</strong>, <strong>CAN</strong>, <strong>UPS</strong>, <strong>E01</strong>).
+        </p>
+
+        <div class="toolbar">
+          <input id="codeSearch" class="search-input" type="search" placeholder="Szukaj kodu lub objawu (np. F56, BMS communication, ISO, F22, zwarcie)..." />
+          <button class="btn btn-secondary btn-sm filter-btn active" data-cat="all">Wszystkie</button>
+          <button class="btn btn-secondary btn-sm filter-btn" data-cat="pv">Falowniki PV</button>
+          <button class="btn btn-secondary btn-sm filter-btn" data-cat="bms">Deye / BMS / BESS</button>
+          <button class="btn btn-secondary btn-sm filter-btn" data-cat="ev-ups">EV / UPS</button>
+          <button class="btn btn-secondary btn-sm filter-btn" data-cat="boiler">Kotły / PCB</button>
+        </div>
+
+        <div id="codesGrid" class="codes-list">
+          <article class="code-card" data-cat="pv bms" data-search="f13 overcurrent prąd przeciążenie ac deye igbt driver czujnik">
+            <div class="code-top">
+              <span class="code-badge">F13</span>
+              <span class="system-label">Falowniki PV / Deye</span>
+            </div>
+            <h3>Błąd F13 — Overcurrent (przekroczenie prądu)</h3>
+            <p>Falownik zgłasza przekroczenie prądu (AC lub stopnia mocy) i zatrzymuje lub ogranicza pracę.</p>
+            <div class="code-cause"><span>Typowe przyczyny:</span> uszkodzenie czujników prądu, driverów bramek, kluczy IGBT/MOSFET lub obwodów pomiarowych.</div>
+          </article>
+
+          <article class="code-card" data-cat="pv bms" data-search="f56 deye pv dc błąd pomiaru napięcie prąd falownik">
+            <div class="code-top">
+              <span class="code-badge">F56</span>
+              <span class="system-label">Falowniki PV / Deye</span>
+            </div>
+            <h3>Błąd F56 — nieprawidłowy pomiar lub przekroczenie po stronie DC</h3>
+            <p>Występuje przy problemach na torze DC, układach pomiarowych lub stopniach mocy falownika.</p>
+            <div class="code-cause"><span>Typowe przyczyny:</span> usterki obwodów pomiarowych, dzielników, wzmacniaczy izolowanych lub elementów na płycie DC/AC.</div>
+          </article>
+
+          <article class="code-card" data-cat="bms" data-search="bms communication bms brak komunikacji can rs485 bateria bess deye">
+            <div class="code-top">
+              <span class="code-badge">BMS communication</span>
+              <span class="system-label">BMS / BESS / Deye</span>
+            </div>
+            <h3>Błąd BMS communication — brak łączności z BMS baterii</h3>
+            <p>Brak wymiany danych lub zrywanie komunikacji między falownikiem a systemem zarządzania baterią.</p>
+            <div class="code-cause"><span>Typowe przyczyny:</span> uszkodzenie linii/transceivera CAN lub RS485, błędy konfiguracji/okablowania, awaria zasilania lub modułu BMS.</div>
+          </article>
+
+          <article class="code-card" data-cat="pv bms" data-search="iso isolation rezystancja izolacji dc upływność wilgoć deye">
+            <div class="code-top">
+              <span class="code-badge">ISO</span>
+              <span class="system-label">Falowniki PV / DC</span>
+            </div>
+            <h3>Błąd ISO — niska rezystancja izolacji</h3>
+            <p>Sygnalizuje zbyt niską izolację względem uziemienia/masy po stronie DC lub usterkę obwodu detekcji.</p>
+            <div class="code-cause"><span>Typowe przyczyny:</span> upływność/wilgoć w instalacji DC lub uszkodzenie obwodu pomiaru izolacji i elementów na płytce.</div>
+          </article>
+
+          <article class="code-card" data-cat="pv" data-search="f22 relay przekaźnik zwarcie dc ac falownik">
+            <div class="code-top">
+              <span class="code-badge">F22 / Relay</span>
+              <span class="system-label">Falowniki PV</span>
+            </div>
+            <h3>Błąd przekaźników / stopnia mocy</h3>
+            <p>Falownik nie załącza pracy sieciowej lub wyłącza się podczas załączania przekaźników / kluczy mocy.</p>
+            <div class="code-cause"><span>Typowe przyczyny:</span> wypalone/sklejone przekaźniki, uszkodzone drivery lub klucze mocy, błędy detekcji.</div>
+          </article>
+
+          <article class="code-card" data-cat="ev-ups" data-search="ups overload bus fault dc bus kondensatory przetwornica ev">
+            <div class="code-top">
+              <span class="code-badge">Bus / Overload</span>
+              <span class="system-label">Ładowarki EV &amp; UPS</span>
+            </div>
+            <h3>Błąd szyny DC, przeciążenia lub brak wyjścia</h3>
+            <p>Moduł mocy lub UPS nie startuje, zgłasza błąd szyny/przetwornicy albo spada pod obciążeniem.</p>
+            <div class="code-cause"><span>Typowe przyczyny:</span> degradacja kondensatorów, uszkodzenie elementów mocy, przetwornic pomocniczych lub torów pomiarowych.</div>
+          </article>
+
+          <article class="code-card" data-cat="boiler" data-search="e01 e02 kocioł sterownik brak zasilania brak zapłonu pcb">
+            <div class="code-top">
+              <span class="code-badge">E01 / No Power</span>
+              <span class="system-label">Sterowniki kotłów &amp; PCB</span>
+            </div>
+            <h3>Martwy sterownik kotła, brak zapłonu lub restarty</h3>
+            <p>Płyta sterownika nie włącza się, traci zasilanie lub przerywa pracę po nagrzaniu.</p>
+            <div class="code-cause"><span>Typowe przyczyny:</span> usterki zasilacza impulsowego, kondensatorów, przekaźników, zimne luty lub uszkodzone ścieżki PCB.</div>
+          </article>
+          <article class="code-card" data-cat="pv" data-search="f18 deye ac overcurrent zwarcie igbt mosfet driver czujnik prądu">
+            <div class="code-top">
+              <span class="code-badge">F18</span>
+              <span class="system-label">Deye / Falowniki PV</span>
+            </div>
+            <h3>Błąd F18 — przekroczenie prądu AC</h3>
+            <p>Rozłączenie wyjścia AC przy przekroczeniu prądu lub usterce stopnia mocy.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> przebicie IGBT/MOSFET, uszkodzenie driverów bramek lub czujników/obwodów pomiaru prądu.</div>
+          </article>
+
+          <article class="code-card" data-cat="pv" data-search="f20 deye dc overcurrent boost zwarcie bocznik driver">
+            <div class="code-top">
+              <span class="code-badge">F20</span>
+              <span class="system-label">Deye / Falowniki PV</span>
+            </div>
+            <h3>Błąd F20 — przekroczenie prądu DC / boost</h3>
+            <p>Zabezpieczenie prądowe gałęzi DC lub przetwornicy podwyższającej.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> uszkodzenie kluczy/driverów boost, obwodów pomiaru prądu lub zawilgocenie/zwarcie na PCB.</div>
+          </article>
+
+          <article class="code-card" data-cat="pv" data-search="f24 deye izolacja upływność doziemienie dc pcb">
+            <div class="code-top">
+              <span class="code-badge">F24</span>
+              <span class="system-label">Deye / Falowniki PV</span>
+            </div>
+            <h3>Błąd F24 — upływność / zwarcie doziemne DC</h3>
+            <p>Wykryta upływność do masy lub problem w obwodzie detekcji izolacji.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> upływność/korozja na PCB lub uszkodzenie elementów obwodu pomiaru izolacji.</div>
+          </article>
+
+          <article class="code-card" data-cat="pv" data-search="f26 deye bus szyna dc kondensatory nierównomierność">
+            <div class="code-top">
+              <span class="code-badge">F26</span>
+              <span class="system-label">Deye / Falowniki PV</span>
+            </div>
+            <h3>Błąd F26 — błąd / rozjazd szyny DC (Bus)</h3>
+            <p>Nieprawidłowe napięcie lub rozjazd na kondensatorach szyny DC.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> degradacja/zwarcie kondensatorów DC-link, uszkodzenie dzielników pomiarowych lub stopni mocy.</div>
+          </article>
+
+          <article class="code-card" data-cat="pv" data-search="f35 deye brak sieci ac detekcja przekaźnik">
+            <div class="code-top">
+              <span class="code-badge">F35</span>
+              <span class="system-label">Deye / Falowniki PV</span>
+            </div>
+            <h3>Błąd F35 — brak / utrata sieci AC</h3>
+            <p>Falownik nie widzi prawidłowego napięcia lub częstotliwości sieci AC.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> usterka toru detekcji sieci AC, przekaźników lub zasilaczy pomocniczych.</div>
+          </article>
+
+          <article class="code-card" data-cat="pv" data-search="f47 deye zbyt wysokie napięcie ac warystor pomiar">
+            <div class="code-top">
+              <span class="code-badge">F47</span>
+              <span class="system-label">Deye / Falowniki PV</span>
+            </div>
+            <h3>Błąd F47 — zbyt wysokie napięcie sieci AC</h3>
+            <p>Przekroczenie górnego progu napięcia AC lub błąd pomiaru sieci.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> uszkodzenie dzielników/obwodów pomiarowych AC, warystorów lub zasilania toru pomiaru.</div>
+          </article>
+
+          <article class="code-card" data-cat="bms" data-search="f58 deye bms komunikacja can rs485 mcu pamięć">
+            <div class="code-top">
+              <span class="code-badge">F58</span>
+              <span class="system-label">Deye / BMS / BESS</span>
+            </div>
+            <h3>Błąd F58 — błąd komunikacji lub stanu BMS</h3>
+            <p>Utrata łączności lub nieprawidłowy status wymiany danych z BMS.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> uszkodzenie transceivera CAN/RS485, diod TVS/ESD, zasilania izolowanego lub pamięci/MCU.</div>
+          </article>
+
+          <article class="code-card" data-cat="bms" data-search="bms uv ov cell undervoltage overvoltage afe balansowanie">
+            <div class="code-top">
+              <span class="code-badge">Cell UV / OV</span>
+              <span class="system-label">BMS / BESS</span>
+            </div>
+            <h3>BMS: przekroczenie napięcia ogniw (UV / OV)</h3>
+            <p>Blokada pracy pakietu przy zbyt niskim lub zbyt wysokim napięciu cel.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> uszkodzenie AFE, rezystorów/kluczy balansowania, filtrów wejściowych lub EEPROM/konfiguracji.</div>
+          </article>
+
+          <article class="code-card" data-cat="bms" data-search="bms afe ntc temperatura pomiar spi i2c korozja">
+            <div class="code-top">
+              <span class="code-badge">AFE / NTC Fault</span>
+              <span class="system-label">BMS / BESS</span>
+            </div>
+            <h3>BMS: błąd pomiaru AFE lub czujników NTC</h3>
+            <p>Błędne odczyty temperatur lub napięć ogniw, awaria magistrali pomiarowej.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> uszkodzenie AFE, korozja/zwarcia na filtrach i złączach, uszkodzenie dzielników NTC lub szyny SPI/I2C.</div>
+          </article>
+
+          <article class="code-card" data-cat="bms" data-search="bms mosfet precharge klucze ładowanie rozładowanie zwarcie">
+            <div class="code-top">
+              <span class="code-badge">MOSFET / Precharge</span>
+              <span class="system-label">BMS / BESS</span>
+            </div>
+            <h3>BMS: błąd kluczy charge/discharge lub precharge</h3>
+            <p>Brak załączenia wyjścia baterii lub awaria obwodu wstępnego ładowania.</p>
+            <div class="code-cause"><span>Przyczyny na płytce:</span> uszkodzenie MOSFET, drivera/charge-pump, rezystora/klucza precharge lub toru pomiaru prądu.</div>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="uslugi">
       <div class="container">
-        <h2>Specjalizacja w elektronice mocy</h2>
+        <h2>Zakres napraw elektroniki mocy</h2>
         <p class="section-sub">
-          Zamiast wymieniać drogi blok w całości, lokalizujemy zwarcia, uszkodzone stopnie mocy,
-          sterowanie bramek, przetwornice zasilania oraz błędy na płytach głównych i BMS.
+          Naprawiamy moduły na poziomie komponentów — we Wrocławiu oraz w wysyłce kurierskiej / paczkomatowej z całej Polski.
         </p>
-        <div class="grid">
+        <div class="grid-4">
           <div class="card">
-            <h3>Falowniki fotowoltaiczne (PV)</h3>
-            <p>Naprawa stopni DC/DC i DC/AC, zasilaczy pomocniczych, driverów, pomiarów oraz komunikacji na płytach sterujących i mocy.</p>
-            <span class="tag">Diagnostyka • Rework SMD/BGA</span>
+            <div>
+              <h3>Falowniki PV</h3>
+              <p>Stopnie DC/DC i DC/AC, zasilacze pomocnicze, drivery bramek, pomiary (m.in. DC / ISO), komunikacja i płyty sterujące.</p>
+            </div>
+            <span class="tag">Diagnostyka • SMD / BGA</span>
           </div>
           <div class="card">
-            <h3>Magazyny energii BESS i płyty BMS</h3>
-            <p>Weryfikacja torów pomiarowych, balansowania, kluczy wykonawczych, zasilania oraz odczyt/analiza pamięci i MCU.</p>
-            <span class="tag">LV / HV • Pomiary i testy</span>
+            <div>
+              <h3>BESS i płyty BMS</h3>
+              <p>Diagnostyka komunikacji i błędów BMS, pomiary napięć/temperatur, balansowanie, układy zabezpieczeń oraz pamięć/MCU.</p>
+            </div>
+            <span class="tag">Magazyny energii • BMS</span>
           </div>
           <div class="card">
-            <h3>Ładowarki EV i przemysłowe UPS</h3>
-            <p>Naprawa modułów mocy, prostowników, przetwornic, układów zabezpieczeń i bloków sterowania po przepięciach lub przegrzaniu.</p>
-            <span class="tag">Wrocław • Wysyłka paczkomat / kurier</span>
+            <div>
+              <h3>Ładowarki EV i UPS</h3>
+              <p>Moduły mocy, prostowniki, falowniki wyjściowe, obwody pomiarowe, chłodzenie i układy sterowania.</p>
+            </div>
+            <span class="tag">Testy i pomiary</span>
           </div>
           <div class="card">
-            <h3>Sterowniki kotłów i elektronika przemysłowa</h3>
-            <p>Naprawa płyt kotłów grzewczych, przetwornic, odtwarzanie ścieżek PCB, lutowanie drobnych elementów pod mikroskopem.</p>
+            <div>
+              <h3>Kotły i elektronika PCB</h3>
+              <p>Sterowniki kotłów, zasilacze przemysłowe, odtwarzanie ścieżek PCB i lutowanie pod mikroskopem.</p>
+            </div>
             <span class="tag">Naprawa komponentowa</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="proces">
-      <div class="container">
-        <h2>Jak wygląda przyjęcie i naprawa</h2>
-        <p class="section-sub">Możesz podjechać we Wrocławiu albo wysłać sam moduł/płytę do warsztatu.</p>
-        <div class="steps">
-          <div class="card">
-            <div class="step-num">1</div>
-            <h3>Opis usterki i zdjęcia</h3>
-            <p>Dzwonisz lub piszesz na e-mail: podajesz model, objawy, kody błędów i wysyłasz wyraźne zdjęcia płyty/modułu.</p>
-          </div>
-          <div class="card">
-            <div class="step-num">2</div>
-            <h3>Dostawa do warsztatu</h3>
-            <p>Odbiór we Wrocławiu lub wysyłka kurierem / paczkomatem (np. InPost) samego modułu bez demontażu całej szafy.</p>
-          </div>
-          <div class="card">
-            <div class="step-num">3</div>
-            <h3>Diagnostyka i wycena</h3>
-            <p>Sprawdzamy szyny zasilania, półprzewodniki mocy, sterowanie i komunikację, po czym ustalamy dalsze kroki.</p>
-          </div>
-          <div class="card">
-            <div class="step-num">4</div>
-            <h3>Naprawa i odesłanie</h3>
-            <p>Wymiana uszkodzonych elementów, kontrola wizualna i pomiarowa po naprawie oraz odesłanie gotowego modułu.</p>
           </div>
         </div>
       </div>
@@ -225,15 +706,18 @@
     <section id="kontakt">
       <div class="container">
         <div class="contact-box">
-          <div class="contact-details">
-            <h2>Kontakt — Wrocław / wysyłka w całej Polsce</h2>
-            <p class="section-sub" style="margin-bottom: 4px;">
-              Szybki kontakt telefoniczny lub mailowy w sprawach napraw elektroniki mocy i wysyłki modułów.
+          <div class="contact-lines">
+            <h2>Kontakt — Wrocław / wysyłka z całej Polski</h2>
+            <p class="section-sub" style="margin-bottom: 6px;">
+              Podaj model urządzenia, kod błędu (np. F56, BMS communication, ISO), objawy i dołącz wyraźne zdjęcia płytki.
             </p>
             <strong>Telefon: <a href="tel:+48605697548">+48 605 697 548</a></strong>
             <strong>E-mail: <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a></strong>
           </div>
-          <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-primary">Wyślij zapytanie</a>
+          <div class="hero-actions">
+            <a href="tel:+48605697548" class="btn btn-primary">Zadzwoń</a>
+            <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-secondary">Wyślij e-mail</a>
+          </div>
         </div>
       </div>
     </section>
@@ -241,8 +725,37 @@
 
   <footer>
     <div class="container">
-      FixVolt.pl • Wrocław • FixVoltWroc@gmail.com • Elektronika mocy, falowniki, BESS, EV, UPS
+      FixVolt.pl • Wrocław • FixVoltWroc@gmail.com • +48 605 697 548
     </div>
   </footer>
+
+  <script>
+    const searchInput = document.getElementById('codeSearch');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const codeCards = document.querySelectorAll('#codesGrid .code-card');
+    let activeCat = 'all';
+
+    function applyFilters() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      codeCards.forEach(card => {
+        const cats = (card.dataset.cat || '').split(/\s+/);
+        const haystack = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+        const catMatch = activeCat === 'all' || cats.includes(activeCat);
+        const textMatch = !q || haystack.includes(q);
+        card.style.display = (catMatch && textMatch) ? '' : 'none';
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+  </script>
 </body>
 </html>
