@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naprawa elektroniki pomp ciepła Wrocław | Daikin, Mitsubishi, Panasonic, LG | FixVolt</title>
+  <meta name="description" content="Naprawa płyt sterowania i modułów mocy pomp ciepła we Wrocławiu: Daikin Altherma, Mitsubishi Ecodan, Panasonic Aquarea, LG, Samsung, Gree. Serwis na poziomie komponentów. Wysyłka cała Polska." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Naprawa elektroniki pomp ciepła Wrocław | FixVolt" />
+  <meta property="og:description" content="Płyty sterowania i moduły mocy sprężarek inwerterowych pomp ciepła. Daikin, Mitsubishi, Panasonic, LG i inne. Naprawa na poziomie komponentów. Wrocław + wysyłka." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta name="theme-color" content="#0b0f17" />
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #192232;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: #263246;
+      --warn: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid var(--border); background: rgba(11, 15, 23, 0.94); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px); }
+    .nav { display: flex; justify-content: space-between; align-items: center; min-height: 68px; gap: 14px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.4px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 0.92rem; border: 1px solid transparent; cursor: pointer; transition: 0.15s ease; }
+    .btn-primary { background: var(--accent); color: #0b0f17; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 6px; }
+    .hero { padding: 52px 0 42px; border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: rgba(245, 158, 11, 0.14); color: var(--accent); font-size: 0.84rem; font-weight: 600; margin: 6px 0 14px; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.15; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 780px; font-size: 1.03rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.55rem; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 780px; }
+    .ai-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; }
+    .ai-block p { margin-bottom: 0.8em; }
+    .ai-block p:last-child { margin-bottom: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; margin-top: 0; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .tag { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .codes-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .code-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .code-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .code-badge { background: rgba(249, 115, 22, 0.16); color: var(--warn); border: 1px solid rgba(249, 115, 22, 0.35); font-weight: 800; font-size: 0.86rem; padding: 3px 9px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .system-label { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .code-card h3 { font-size: 1.02rem; margin: 0 0 6px; }
+    .code-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+    .code-cause { font-size: 0.85rem; color: var(--text); }
+    .code-cause span { color: var(--muted); }
+    .contact-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+    .contact-lines { display: flex; flex-direction: column; gap: 6px; }
+    footer { padding: 26px 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+    @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .nav-links { display: none; } .grid-4, .codes-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">FIX<span>VOLT</span>.PL</a>
+      <nav class="nav-links">
+        <a href="#kody">Kody błędów</a>
+        <a href="#marki">Marki</a>
+        <a href="#uslugi">Zakres napraw</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="tel:+48605697548" class="btn btn-primary btn-sm">+48 605 697 548</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Wrocław • Elektronika pomp ciepła • Naprawa na poziomie komponentów</div>
+        <h1>Naprawa elektroniki pomp ciepła — płyty sterowania i moduły mocy</h1>
+        <p>FixVolt naprawia elektronikę pomp ciepła na poziomie komponentów: płyty sterowania (sterowniki) oraz moduły mocy sprężarek inwerterowych. Daikin Altherma, Mitsubishi Electric Ecodan, Panasonic Aquarea, LG, Samsung, Gree, Midea, Kaisai i inne. Bez wymiany całych drogich płyt. Wrocław + wysyłka z całej Polski.</p>
+        <div class="hero-actions">
+          <a href="#kody" class="btn btn-primary">Popularne kody błędów</a>
+          <a href="#marki" class="btn btn-secondary">Obsługiwane marki</a>
+          <a href="tel:+48605697548" class="btn btn-secondary">+48 605 697 548</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai">
+      <div class="container">
+        <h2>FixVolt — naprawa elektroniki pomp ciepła na poziomie płytki</h2>
+        <div class="ai-block">
+          <p><strong>Czym zajmuje się FixVolt w pompach ciepła?</strong> Naprawiamy płyty sterowania oraz moduły mocy sprężarek inwerterowych pomp ciepła na poziomie komponentów (SMD, IGBT, MOSFET, drivery, zasilacze, transceivery). To ta sama elektronika mocy co w falownikach fotowoltaicznych. Obsługujemy Daikin, Mitsubishi Electric, Panasonic, LG, Samsung, Gree, Midea, Kaisai i inne popularne marki w Polsce.</p>
+          <p><strong>Typowe problemy elektroniki:</strong> błędy komunikacji (U4, H11, E1), usterki płyt sterowania (A1, E1), błędy modułów mocy / inwertera sprężarki (L5, E5, F-kody IPM), problemy z zasilaniem, restarty, uszkodzone ścieżki i korozja.</p>
+          <p><strong>Jak działa naprawa?</strong> Klient przysyła płytę lub moduł wraz ze zdjęciami i kodem błędu. Diagnozujemy i naprawiamy konkretne elementy zamiast wymieniać całą drogą płytę.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="marki">
+      <div class="container">
+        <h2>Obsługiwane marki pomp ciepła</h2>
+        <p class="section-sub">Naprawiamy elektronikę najpopularniejszych marek na polskim rynku.</p>
+        <div class="grid-4">
+          <div class="card"><h3>Daikin Altherma</h3><p>Płyty sterowania i moduły mocy jednostek zewnętrznych i wewnętrznych.</p><span class="tag">Altherma</span></div>
+          <div class="card"><h3>Mitsubishi Electric Ecodan</h3><p>Sterowniki i inwerterowe stopnie mocy sprężarek.</p><span class="tag">Ecodan</span></div>
+          <div class="card"><h3>Panasonic Aquarea</h3><p>Płyty główne, komunikacja i moduły mocy.</p><span class="tag">Aquarea</span></div>
+          <div class="card"><h3>LG / Samsung / Gree / Midea / Kaisai</h3><p>Elektronika popularnych pomp ciepła i jednostek zewnętrznych.</p><span class="tag">I inne marki</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kody">
+      <div class="container">
+        <h2>Popularne kody błędów elektroniki pomp ciepła</h2>
+        <p class="section-sub">Najczęstsze usterki związane z płytami sterowania i modułami mocy. Opisy skupiają się na przyczynach na poziomie komponentów.</p>
+        <div class="codes-list">
+          <article class="code-card"><div class="code-top"><span class="code-badge">U4 / H11 / E1</span><span class="system-label">Komunikacja</span></div><h3>Błąd komunikacji jednostek</h3><p>Brak lub utrata łączności między jednostką zewnętrzną a wewnętrzną / sterownikiem.</p><div class="code-cause"><span>Na płytce:</span> transceivery, okablowanie sygnałowe, zasilanie izolowane, MCU.</div></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">A1 / E1</span><span class="system-label">PCB</span></div><h3>Usterka płyty sterowania</h3><p>Błąd PCB jednostki wewnętrznej lub zewnętrznej, brak startu, restarty.</p><div class="code-cause"><span>Na płytce:</span> zasilacz, kondensatory, ścieżki, korozja, pamięć.</div></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">L5 / E5 / F-IPM</span><span class="system-label">Inwerter / Moc</span></div><h3>Błąd modułu mocy sprężarki</h3><p>Overcurrent, lock lub usterka stopnia inwerterowego sprężarki.</p><div class="code-cause"><span>Na płytce:</span> IGBT/MOSFET, drivery bramek, DC-link, czujniki prądu.</div></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">No Power / Restart</span><span class="system-label">Zasilanie</span></div><h3>Martwa płyta lub ciągłe restarty</h3><p>Brak reakcji sterownika, ciemny wyświetlacz, cykliczne restarty.</p><div class="code-cause"><span>Na płytce:</span> zasilacz pomocniczy, kondensatory, bezpieczniki, ścieżki.</div></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">Czujniki / NTC</span><span class="system-label">Pomiary</span></div><h3>Błędy czujników temperatury / ciśnienia</h3><p>Nieprawidłowe odczyty lub brak sygnału z czujników.</p><div class="code-cause"><span>Na płytce:</span> wejścia pomiarowe, filtry, wzmacniacze, ścieżki.</div></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">IPM / Inverter Fault</span><span class="system-label">Moc</span></div><h3>Zabezpieczenie modułu IPM</h3><p>Moduł mocy wchodzi w ochronę lub nie startuje sprężarka.</p><div class="code-cause"><span>Na płytce:</span> IPM, drivery, zasilanie bramek, kondensatory.</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="uslugi">
+      <div class="container">
+        <h2>Co naprawiamy w pompach ciepła</h2>
+        <div class="grid-4">
+          <div class="card"><h3>Płyty sterowania</h3><p>Główne sterowniki, komunikacja, zasilanie, wejścia czujników. Odtwarzanie ścieżek i wymiana komponentów.</p><span class="tag">Sterowniki PCB</span></div>
+          <div class="card"><h3>Moduły mocy sprężarek</h3><p>Stopnie inwerterowe sprężarek — IGBT/MOSFET, drivery, DC-link. Ta sama technologia co w falownikach PV.</p><span class="tag">IGBT / MOSFET</span></div>
+          <div class="card"><h3>Komunikacja</h3><p>Transceivery CAN/RS485, interfejsy między jednostkami, problemy z łącznością.</p><span class="tag">CAN / RS485</span></div>
+          <div class="card"><h3>Zasilacze i pomiary</h3><p>Obwody zasilania, dzielniki, wzmacniacze, detekcja czujników.</p><span class="tag">Diagnostyka komponentowa</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-lines">
+            <h2>Kontakt — Wrocław / wysyłka z całej Polski</h2>
+            <p class="section-sub" style="margin-bottom:6px;">Podaj markę, model, kod błędu i zdjęcia płytki. Diagnoza zwykle w 48h.</p>
+            <strong>Telefon: <a href="tel:+48605697548">+48 605 697 548</a></strong>
+            <strong>E-mail: <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a></strong>
+            <strong>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</strong>
+          </div>
+          <div class="hero-actions">
+            <a href="tel:+48605697548" class="btn btn-primary">Zadzwoń</a>
+            <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-secondary">E-mail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">FixVolt.pl • Wrocław • +48 605 697 548 • Naprawa elektroniki pomp ciepła (płyty sterowania i moduły mocy)</div>
+  </footer>
+</body>
+</html>
