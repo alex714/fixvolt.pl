@@ -12,23 +12,27 @@
   <meta property="og:url" content="https://fixvolt.pl/blad-f58-bms.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pl_PL" />
-  <style>body{font-family:system-ui;background:#0b0f17;color:#eef2f7;line-height:1.6} .container{max-width:1120px;margin:0 auto;padding:0 20px} a{color:#f59e0b}</style>
+  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px}</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Błąd F58 Deye — BMS Communication Fault</h1>
-    <p>Błąd F58 (lub BMS Communication) w falownikach Deye oznacza utratę komunikacji między falownikiem a BMS baterii (CAN lub RS485). System blokuje pracę z magazynem energii.</p>
-    <h2>Najczęstsze przyczyny</h2>
-    <ul>
-      <li>Uszkodzony przewód komunikacyjny lub złe okablowanie</li>
-      <li>Niezgodny protokół lub firmware</li>
-      <li>Uszkodzone transceivery CAN/RS485 na płycie</li>
-      <li>Problemy z zasilaniem izolowanym lub MCU</li>
-    </ul>
-    <p>FixVolt diagnozuje i naprawia takie usterki na poziomie komponentów — bez wymiany całej płyty.</p>
-    <p><strong>Wrocław + wysyłka z całej Polski. Diagnoza w 48h.</strong></p>
-    <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a></p>
-    <p><a href="/bms-communication.html">Więcej o BMS</a> | <a href="/">Strona główna</a></p>
-  </div>
+  <h1>Błąd F58 Deye — BMS Communication Fault</h1>
+  <p>Błąd F58 (lub BMS Communication) w falownikach Deye oznacza utratę komunikacji między falownikiem a BMS baterii (CAN lub RS485). System blokuje pracę z magazynem energii — ładowanie i rozładowywanie zostaje zatrzymane.</p>
+  <p>Po sprawdzeniu kabla komunikacyjnego, terminacji, adresów i ustawień protokołu przyczyna często leży na płycie falownika lub BMS. FixVolt diagnozuje i naprawia takie usterki na poziomie komponentów.</p>
+
+  <h2>Najczęstsze przyczyny</h2>
+  <ul>
+    <li>Uszkodzony przewód komunikacyjny lub złe okablowanie (CAN_H / CAN_L)</li>
+    <li>Niezgodny protokół lub firmware falownika i BMS</li>
+    <li>Uszkodzone transceivery CAN/RS485 na płycie</li>
+    <li>Problemy z zasilaniem izolowanym</li>
+    <li>Usterki MCU lub pamięci na płycie sterującej</li>
+  </ul>
+
+  <h2>Jak działa naprawa</h2>
+  <p>Po weryfikacji okablowania i ustawień diagnozujemy transceivery, elementy ochronne (TVS/ESD), zasilanie izolowane oraz układy na płycie. Naprawiamy konkretne elementy zamiast wymieniać całą płytę.</p>
+
+  <p><strong>Wrocław + wysyłka z całej Polski. Diagnoza w 48h.</strong></p>
+  <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com</p>
+  <p><a href="/bms-communication.html">Więcej o BMS</a> | <a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/">Strona główna</a></p>
 </body>
 </html>
