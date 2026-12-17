@@ -4,21 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Naprawa falowników Wrocław | Deye, Sofar, Growatt, Solis, Huawei | FixVolt</title>
-  <meta name="description" content="Naprawa falowników we Wrocławiu na poziomie komponentów: Deye, Sofar, Growatt, Solis, Huawei. Błędy F56, F58, BMS, ISO. Wysyłka cała Polska, diagnoza 48h." />
+  <meta name="description" content="Naprawa falowników we Wrocławiu na poziomie komponentów. Deye, Sofar, Growatt, Solis, Huawei. Błędy F56, F58, BMS communication, ISO. Wysyłka cała Polska, diagnoza 48h." />
   <link rel="canonical" href="https://fixvolt.pl/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Naprawa falowników Wrocław | FixVolt" />
-  <meta property="og:description" content="Serwis falowników i elektroniki mocy na poziomie komponentów. Wrocław + wysyłka." />
+  <meta property="og:description" content="Serwis falowników i elektroniki mocy na poziomie komponentów. Wrocław + wysyłka cała Polska." />
   <meta property="og:url" content="https://fixvolt.pl/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pl_PL" />
   <style>
     :root {
-      --bg: #0f1419;
-      --surface: #1a2129;
-      --text: #e8eef4;
-      --muted: #8b9bb0;
-      --accent: #e8a317;
+      --bg: #0c1016;
+      --surface: #161d27;
+      --text: #e6edf3;
+      --muted: #8b9bb4;
+      --accent: #d4a017;
       --border: #2a3544;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,19 +29,19 @@
       line-height: 1.6;
     }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
     header {
-      background: #0c1014;
+      background: #0a0e13;
       border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 10;
+      position: sticky; top: 0; z-index: 20;
     }
     .nav {
       display: flex; justify-content: space-between; align-items: center;
-      height: 64px;
+      height: 68px;
     }
-    .brand { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.3px; }
+    .brand { font-weight: 700; font-size: 1.2rem; }
     .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 24px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links { display: flex; gap: 28px; font-size: 0.92rem; color: var(--muted); }
     .btn {
       display: inline-block; padding: 10px 18px; border-radius: 6px;
       font-weight: 600; font-size: 0.9rem; background: var(--accent); color: #111;
@@ -49,34 +49,37 @@
     .btn-outline {
       background: transparent; border: 1px solid var(--border); color: var(--text);
     }
-    .hero { padding: 56px 0 40px; }
+    .hero { padding: 72px 0 56px; }
     .badge {
-      display: inline-block; font-size: 0.8rem; color: var(--accent);
-      font-weight: 600; margin-bottom: 12px; letter-spacing: 0.4px;
+      font-size: 0.78rem; color: var(--accent); font-weight: 600;
+      letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 14px;
     }
-    h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 14px; font-weight: 700; }
-    .lead { color: var(--muted); max-width: 720px; margin-bottom: 24px; font-size: 1.02rem; }
+    h1 { font-size: 2.35rem; line-height: 1.15; margin-bottom: 16px; font-weight: 700; max-width: 820px; }
+    .lead { color: var(--muted); max-width: 740px; margin-bottom: 28px; font-size: 1.05rem; }
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    section { padding: 48px 0; }
-    h2 { font-size: 1.4rem; margin-bottom: 6px; font-weight: 700; }
-    .sub { color: var(--muted); margin-bottom: 22px; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    section { padding: 56px 0; }
+    h2 { font-size: 1.5rem; margin-bottom: 8px; font-weight: 700; }
+    .sub { color: var(--muted); margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 18px; display: block;
+      border-radius: 10px; padding: 20px; display: block;
+      transition: border-color 0.15s;
     }
-    .card h3 { font-size: 1rem; margin-bottom: 6px; font-weight: 600; }
-    .card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
-    .card .tag { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+    .card:hover { border-color: var(--accent); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; font-weight: 600; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .card .tag { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
     .contact {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 24px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      border-radius: 10px; padding: 28px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
     }
-    footer { padding: 28px 0; color: var(--muted); font-size: 0.85rem; text-align: center; border-top: 1px solid var(--border); }
-    @media (max-width: 700px) {
+    footer { padding: 32px 0; color: var(--muted); font-size: 0.86rem; text-align: center; border-top: 1px solid var(--border); }
+    @media (max-width: 720px) {
       .nav-links { display: none; }
-      h1 { font-size: 1.7rem; }
+      h1 { font-size: 1.85rem; }
+      .hero { padding: 56px 0 40px; }
       .contact { flex-direction: column; align-items: flex-start; }
     }
   </style>
@@ -97,9 +100,9 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="badge">WROCŁAW • NAPRAWA NA POZIOMIE KOMPONENTÓW</div>
+        <div class="badge">Wrocław • Naprawa na poziomie komponentów • Wysyłka cała Polska</div>
         <h1>Naprawa falowników fotowoltaicznych i hybrydowych</h1>
-        <p class="lead">Diagnozujemy i naprawiamy falowniki Deye, Sofar, Growatt, Solis, Huawei SUN2000 oraz płyty BMS na poziomie komponentów. Bez wymiany całych drogich bloków. Odbiór we Wrocławiu i wysyłka z całej Polski. Diagnoza zwykle w 48 godzin.</p>
+        <p class="lead">FixVolt diagnozuje i naprawia falowniki Deye, Sofar, Growatt, Solis, Huawei SUN2000 oraz płyty BMS na poziomie komponentów. Nie wymieniamy całych drogich bloków — lokalizujemy i naprawiamy uszkodzone elementy. Odbiór osobisty we Wrocławiu i wysyłka z całej Polski. Diagnoza zwykle w ciągu 48 godzin.</p>
         <div class="actions">
           <a href="tel:+48605697548" class="btn">Zadzwoń</a>
           <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-outline">E-mail</a>
@@ -109,19 +112,19 @@
 
     <section id="uslugi">
       <div class="container">
-        <h2>Najczęstsze usterki</h2>
-        <p class="sub">Wybierz temat, aby zobaczyć szczegóły.</p>
+        <h2>Najczęstsze usterki i marki</h2>
+        <p class="sub">Wybierz temat, aby zobaczyć szczegóły naprawy.</p>
         <div class="grid">
-          <a href="/naprawa-falownika-deye.html" class="card"><h3>Naprawa Deye</h3><p>F56, F13, F18, BMS communication i inne.</p><span class="tag">Deye</span></a>
-          <a href="/blad-f56-deye.html" class="card"><h3>Błąd F56</h3><p>Nieprawidłowy pomiar lub przekroczenie DC.</p><span class="tag">F56</span></a>
-          <a href="/blad-f58-bms.html" class="card"><h3>Błąd F58 / BMS</h3><p>Utrata komunikacji z baterią.</p><span class="tag">BMS</span></a>
-          <a href="/bms-communication.html" class="card"><h3>BMS communication</h3><p>Problemy CAN/RS485 w systemach BESS.</p><span class="tag">BESS</span></a>
-          <a href="/blad-iso-falownik.html" class="card"><h3>Błąd ISO</h3><p>Niska rezystancja izolacji.</p><span class="tag">ISO</span></a>
-          <a href="/naprawa-falownika-sofar.html" class="card"><h3>Naprawa Sofar</h3><p>Serwis na poziomie płytki.</p><span class="tag">Sofar</span></a>
-          <a href="/naprawa-falownika-growatt.html" class="card"><h3>Naprawa Growatt</h3><p>Serwis na poziomie komponentów.</p><span class="tag">Growatt</span></a>
-          <a href="/naprawa-falownika-huawei.html" class="card"><h3>Naprawa Huawei</h3><p>SUN2000 — naprawa na poziomie płytki.</p><span class="tag">Huawei</span></a>
-          <a href="/naprawa-falownika-solis.html" class="card"><h3>Naprawa Solis</h3><p>Serwis na poziomie komponentów.</p><span class="tag">Solis</span></a>
-          <a href="/pompy-ciepla.html" class="card"><h3>Pompy ciepła</h3><p>Płyty sterowania i moduły mocy.</p><span class="tag">Pompy ciepła</span></a>
+          <a href="/naprawa-falownika-deye.html" class="card"><h3>Naprawa falownika Deye</h3><p>F56, F13, F18, BMS communication i inne błędy.</p><span class="tag">Deye</span></a>
+          <a href="/blad-f56-deye.html" class="card"><h3>Błąd F56 Deye</h3><p>Nieprawidłowy pomiar lub przekroczenie parametrów po stronie DC.</p><span class="tag">F56</span></a>
+          <a href="/blad-f58-bms.html" class="card"><h3>Błąd F58 / BMS communication</h3><p>Utrata komunikacji z baterią (CAN lub RS485).</p><span class="tag">BMS</span></a>
+          <a href="/bms-communication.html" class="card"><h3>BMS communication</h3><p>Problemy komunikacji w systemach Deye i magazynach energii.</p><span class="tag">BESS</span></a>
+          <a href="/blad-iso-falownik.html" class="card"><h3>Błąd ISO</h3><p>Niska rezystancja izolacji w falownikach PV.</p><span class="tag">ISO</span></a>
+          <a href="/naprawa-falownika-sofar.html" class="card"><h3>Naprawa Sofar</h3><p>Serwis falowników Sofar na poziomie płytki.</p><span class="tag">Sofar</span></a>
+          <a href="/naprawa-falownika-growatt.html" class="card"><h3>Naprawa Growatt</h3><p>Serwis falowników Growatt na poziomie komponentów.</p><span class="tag">Growatt</span></a>
+          <a href="/naprawa-falownika-huawei.html" class="card"><h3>Naprawa Huawei SUN2000</h3><p>Serwis falowników Huawei na poziomie płytki.</p><span class="tag">Huawei</span></a>
+          <a href="/naprawa-falownika-solis.html" class="card"><h3>Naprawa Solis</h3><p>Serwis falowników Solis na poziomie komponentów.</p><span class="tag">Solis</span></a>
+          <a href="/pompy-ciepla.html" class="card"><h3>Elektronika pomp ciepła</h3><p>Płyty sterowania i moduły mocy sprężarek.</p><span class="tag">Pompy ciepła</span></a>
         </div>
       </div>
     </section>
@@ -131,8 +134,8 @@
         <div class="contact">
           <div>
             <h2>Kontakt</h2>
-            <p class="sub" style="margin:6px 0 0;">Podaj markę, model, kod błędu i zdjęcia. Diagnoza zwykle w 48h.</p>
-            <p style="margin-top:10px;"><strong>+48 605 697 548</strong><br>FixVoltWroc@gmail.com<br>ul. Sokolnicza 7 lok. 17, Wrocław</p>
+            <p class="sub" style="margin: 4px 0 0;">Podaj markę, model, kod błędu i zdjęcia płytki. Diagnoza zwykle w 48h.</p>
+            <p style="margin-top: 12px; line-height: 1.7;"><strong>+48 605 697 548</strong><br>FixVoltWroc@gmail.com<br>ul. Sokolnicza 7 lok. 17, Wrocław</p>
           </div>
           <div class="actions">
             <a href="tel:+48605697548" class="btn">Zadzwoń</a>
