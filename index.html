@@ -99,6 +99,13 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 6px; font-weight: 600; }
     .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
     .card .tag { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+    .inquiry {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 28px; margin-bottom: 24px;
+    }
+    .inquiry h2 { margin-bottom: 6px; }
+    .inquiry ol { margin: 14px 0 18px 20px; color: var(--muted); }
+    .inquiry ol li { margin-bottom: 6px; }
     .contact {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 10px; padding: 28px;
@@ -119,6 +126,7 @@
       <a href="/" class="brand">FIX<span>VOLT</span>.PL</a>
       <nav class="nav-links">
         <a href="#uslugi">Usługi</a>
+        <a href="#zgloszenie">Zgłoszenie</a>
         <a href="/pompy-ciepla.html">Pompy ciepła</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
@@ -133,8 +141,8 @@
         <h1>Naprawa falowników fotowoltaicznych i hybrydowych</h1>
         <p class="lead">FixVolt diagnozuje i naprawia falowniki Deye, Sofar, Growatt, Solis, Huawei SUN2000 oraz płyty BMS na poziomie komponentów. Nie wymieniamy całych drogich bloków — lokalizujemy i naprawiamy uszkodzone elementy. Odbiór osobisty we Wrocławiu i wysyłka z całej Polski. Diagnoza zwykle w ciągu 48 godzin.</p>
         <div class="actions">
-          <a href="tel:+48605697548" class="btn">Zadzwoń</a>
-          <a href="mailto:FixVoltWroc@gmail.com" class="btn btn-outline">E-mail</a>
+          <a href="#zgloszenie" class="btn">Zgłoś naprawę</a>
+          <a href="tel:+48605697548" class="btn btn-outline">Zadzwoń</a>
         </div>
       </div>
     </section>
@@ -158,13 +166,27 @@
       </div>
     </section>
 
-    <section id="kontakt">
+    <section id="zgloszenie">
       <div class="container">
+        <div class="inquiry">
+          <h2>Zgłoszenie naprawy</h2>
+          <p class="sub" style="margin-bottom:0;">Przygotuj poniższe informacje i wyślij je e-mailem lub zadzwoń. Diagnoza zwykle w 48h.</p>
+          <ol>
+            <li>Marka i model urządzenia (np. Deye SUN-5K-SG04LP1)</li>
+            <li>Kod błędu (np. F56, F58, BMS communication, ISO)</li>
+            <li>Krótki opis objawów</li>
+            <li>Zdjęcia tabliczki znamionowej i płytki (jeśli możliwe)</li>
+          </ol>
+          <div class="actions">
+            <a href="mailto:FixVoltWroc@gmail.com?subject=Zgłoszenie%20naprawy&body=Marka%20i%20model:%0AKod%20błędu:%0AOpis%20objaw%C3%B3w:%0A" class="btn">Wyślij zgłoszenie e-mailem</a>
+            <a href="tel:+48605697548" class="btn btn-outline">Zadzwoń: +48 605 697 548</a>
+          </div>
+        </div>
+
         <div class="contact">
           <div>
             <h2>Kontakt</h2>
-            <p class="sub" style="margin: 4px 0 0;">Podaj markę, model, kod błędu i zdjęcia płytki. Diagnoza zwykle w 48h.</p>
-            <p style="margin-top: 12px; line-height: 1.7;"><strong>+48 605 697 548</strong><br>FixVoltWroc@gmail.com<br>ul. Sokolnicza 7 lok. 17, Wrocław</p>
+            <p style="margin-top: 8px; line-height: 1.7;"><strong>+48 605 697 548</strong><br>FixVoltWroc@gmail.com<br>ul. Sokolnicza 7 lok. 17, Wrocław</p>
           </div>
           <div class="actions">
             <a href="tel:+48605697548" class="btn">Zadzwoń</a>
