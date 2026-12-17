@@ -15,40 +15,84 @@
   <meta property="og:locale" content="pl_PL" />
   <meta name="theme-color" content="#0b0f17" />
   <style>
-    :root { --bg:#0b0f17; --surface:#131a26; --surface-2:#192232; --text:#eef2f7; --muted:#9aa7b8; --accent:#f59e0b; --accent-hover:#d97706; --border:#263246; --warn:#f97316; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    html { scroll-behavior:smooth; }
-    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-    a { color:inherit; text-decoration:none; }
-    .container { max-width:1120px; margin:0 auto; padding:0 20px; }
-    header { border-bottom:1px solid var(--border); background:rgba(11,15,23,.94); position:sticky; top:0; z-index:20; backdrop-filter:blur(8px); }
-    .nav { display:flex; justify-content:space-between; align-items:center; min-height:68px; gap:14px; flex-wrap:wrap; padding:8px 0; }
-    .brand { font-weight:800; font-size:1.2rem; letter-spacing:.4px; }
-    .brand span { color:var(--accent); }
-    .nav-links { display:flex; gap:18px; font-size:.92rem; color:var(--muted); }
-    .nav-links a:hover { color:var(--text); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 18px; border-radius:8px; font-weight:700; font-size:.92rem; border:1px solid transparent; cursor:pointer; transition:.15s ease; }
-    .btn-primary { background:var(--accent); color:#0b0f17; }
-    .btn-primary:hover { background:var(--accent-hover); }
-    .btn-secondary { background:var(--surface-2); border-color:var(--border); color:var(--text); }
-    .btn-secondary:hover { border-color:var(--accent); }
-    .btn-sm { padding:7px 12px; font-size:.82rem; border-radius:6px; }
-    .hero { padding:52px 0 42px; border-bottom:1px solid var(--border); }
-    .badge { display:inline-block; padding:6px 12px; border-radius:999px; background:rgba(245,158,11,.14); color:var(--accent); font-size:.84rem; font-weight:600; margin:6px 0 14px; }
-    h1 { font-size:clamp(1.85rem,4vw,2.9rem); line-height:1.15; margin-bottom:14px; }
-    .hero p { color:var(--muted); max-width:780px; font-size:1.03rem; margin-bottom:24px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
-    section { padding:52px 0; border-bottom:1px solid var(--border); }
-    h2 { font-size:1.55rem; margin-bottom:8px; }
-    .section-sub { color:var(--muted); margin-bottom:24px; max-width:780px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; display:flex; flex-direction:column; }
-    .card h3 { font-size:1.08rem; margin-bottom:8px; margin-top:0; }
-    .card p { color:var(--muted); font-size:.92rem; }
-    .tag { display:inline-block; margin-top:12px; font-size:.8rem; color:var(--accent); font-weight:600; }
-    .contact-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; }
-    footer { padding:26px 0; color:var(--muted); font-size:.88rem; text-align:center; }
-    @media (max-width:720px) { .nav-links { display:none; } }
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2332;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --border: #263246;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.92);
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      min-height: 70px; gap: 16px; flex-wrap: wrap; padding: 10px 0;
+    }
+    .brand { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.94rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 0.94rem;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #0b0f17; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-sm { padding: 8px 14px; font-size: 0.84rem; border-radius: 8px; }
+    .hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+    .badge {
+      display: inline-block; padding: 7px 14px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12); color: var(--accent);
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.12; margin-bottom: 16px; font-weight: 800; }
+    .hero p { color: var(--muted); max-width: 760px; font-size: 1.05rem; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.65rem; margin-bottom: 10px; font-weight: 700; }
+    .section-sub { color: var(--muted); margin-bottom: 28px; max-width: 760px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; display: flex; flex-direction: column; transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; font-weight: 700; }
+    .card p { color: var(--muted); font-size: 0.94rem; flex-grow: 1; }
+    .tag {
+      display: inline-block; margin-top: 14px; font-size: 0.82rem; color: var(--accent);
+      font-weight: 600; letter-spacing: 0.3px;
+    }
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    footer { padding: 32px 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
+      section { padding: 48px 0; }
+    }
   </style>
 </head>
 <body>
@@ -80,18 +124,18 @@
     <section id="marki">
       <div class="container">
         <h2>Najczęstsze problemy — strony tematyczne</h2>
-        <p class="section-sub">Szczegółowe informacje o najczęstszych usterkach i markach.</p>
+        <p class="section-sub">Szczegółowe informacje o najczęstszych usterkach i markach. Wybierz temat, który Cię dotyczy.</p>
         <div class="grid">
-          <a href="/naprawa-falownika-deye.html" class="card"><h3>Naprawa falownika Deye</h3><p>F56, F13, F18, BMS i inne.</p><span class="tag">Deye</span></a>
-          <a href="/blad-f56-deye.html" class="card"><h3>Błąd F56 Deye</h3><p>Nieprawidłowy pomiar / przekroczenie DC.</p><span class="tag">F56</span></a>
-          <a href="/blad-f58-bms.html" class="card"><h3>Błąd F58 / BMS communication</h3><p>Utrata komunikacji z baterią.</p><span class="tag">BMS</span></a>
+          <a href="/naprawa-falownika-deye.html" class="card"><h3>Naprawa falownika Deye</h3><p>F56, F13, F18, BMS i inne. Diagnoza na poziomie komponentów.</p><span class="tag">Deye</span></a>
+          <a href="/blad-f56-deye.html" class="card"><h3>Błąd F56 Deye</h3><p>Nieprawidłowy pomiar lub przekroczenie parametrów po stronie DC.</p><span class="tag">F56</span></a>
+          <a href="/blad-f58-bms.html" class="card"><h3>Błąd F58 / BMS communication</h3><p>Utrata komunikacji z baterią (CAN/RS485).</p><span class="tag">BMS</span></a>
           <a href="/bms-communication.html" class="card"><h3>BMS communication</h3><p>Problemy komunikacji w systemach Deye i BESS.</p><span class="tag">BESS</span></a>
-          <a href="/blad-iso-falownik.html" class="card"><h3>Błąd ISO</h3><p>Niska rezystancja izolacji.</p><span class="tag">ISO</span></a>
-          <a href="/naprawa-falownika-sofar.html" class="card"><h3>Naprawa Sofar</h3><p>Serwis na poziomie płytki.</p><span class="tag">Sofar</span></a>
-          <a href="/naprawa-falownika-growatt.html" class="card"><h3>Naprawa Growatt</h3><p>Serwis na poziomie komponentów.</p><span class="tag">Growatt</span></a>
-          <a href="/naprawa-falownika-huawei.html" class="card"><h3>Naprawa Huawei SUN2000</h3><p>Serwis na poziomie płytki.</p><span class="tag">Huawei</span></a>
-          <a href="/naprawa-falownika-solis.html" class="card"><h3>Naprawa Solis</h3><p>Serwis na poziomie komponentów.</p><span class="tag">Solis</span></a>
-          <a href="/pompy-ciepla.html" class="card"><h3>Elektronika pomp ciepła</h3><p>Płyty sterowania i moduły mocy.</p><span class="tag">Pompy ciepła</span></a>
+          <a href="/blad-iso-falownik.html" class="card"><h3>Błąd ISO</h3><p>Niska rezystancja izolacji w falownikach PV.</p><span class="tag">ISO</span></a>
+          <a href="/naprawa-falownika-sofar.html" class="card"><h3>Naprawa Sofar</h3><p>Serwis falowników Sofar na poziomie płytki.</p><span class="tag">Sofar</span></a>
+          <a href="/naprawa-falownika-growatt.html" class="card"><h3>Naprawa Growatt</h3><p>Serwis falowników Growatt na poziomie komponentów.</p><span class="tag">Growatt</span></a>
+          <a href="/naprawa-falownika-huawei.html" class="card"><h3>Naprawa Huawei SUN2000</h3><p>Serwis falowników Huawei na poziomie płytki.</p><span class="tag">Huawei</span></a>
+          <a href="/naprawa-falownika-solis.html" class="card"><h3>Naprawa Solis</h3><p>Serwis falowników Solis na poziomie komponentów.</p><span class="tag">Solis</span></a>
+          <a href="/pompy-ciepla.html" class="card"><h3>Elektronika pomp ciepła</h3><p>Płyty sterowania i moduły mocy. Daikin, Mitsubishi i inne.</p><span class="tag">Pompy ciepła</span></a>
         </div>
       </div>
     </section>
@@ -101,7 +145,7 @@
         <div class="contact-box">
           <div>
             <h2>Kontakt — Wrocław / wysyłka z całej Polski</h2>
-            <p class="section-sub" style="margin-bottom:6px;">Podaj markę, model, kod błędu i zdjęcia. Diagnoza zwykle w 48h.</p>
+            <p class="section-sub" style="margin-bottom:8px;">Podaj markę, model, kod błędu i zdjęcia płytki. Diagnoza zwykle w 48h.</p>
             <strong>Telefon: <a href="tel:+48605697548">+48 605 697 548</a></strong><br>
             <strong>E-mail: <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a></strong><br>
             <strong>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</strong>
