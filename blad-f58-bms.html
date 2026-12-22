@@ -4,48 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Błąd F58 Deye — BMS Communication Fault | FixVolt</title>
-  <meta name="description" content="Błąd F58 Deye (BMS Communication Fault) — utrata komunikacji z baterią. Typowe przyczyny (kabel, protokół, pinout, transceiver) i naprawa." />
+  <meta name="description" content="Błąd F58 Deye oznacza utratę komunikacji z BMS. Najczęstsze przyczyny: kabel, pinout, protokół, DIP. Co sprawdzić i kiedy to już płyta." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f58-bms.html" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Błąd F58 Deye BMS Communication | FixVolt" />
-  <meta property="og:description" content="Co oznacza F58 i jak naprawić komunikację BMS na poziomie płytki." />
+  <meta property="og:description" content="F58 Deye — utrata komunikacji z baterią. Co sprawdzić najpierw." />
   <meta property="og:url" content="https://fixvolt.pl/blad-f58-bms.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pl_PL" />
-  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px}</style>
+  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul,ol{margin:10px 0 16px 20px}</style>
 </head>
 <body>
   <h1>Błąd F58 Deye — BMS Communication Fault</h1>
-  <p>Błąd F58 (BMS Communication Fault) oznacza, że falownik Deye przestał otrzymywać poprawne dane z BMS baterii. Przy włączonej opcji BMS_Err_Stop falownik zatrzymuje współpracę z magazynem energii.</p>
-  <p>To jeden z najczęstszych błędów w hybrydach Deye. Często nie jest to uszkodzona bateria, tylko problem z kablem, protokołem lub elementami na płycie.</p>
+  <p>Błąd <strong>F58</strong> oznacza, że falownik Deye przestał dostawać poprawne dane z BMS baterii. Przy włączonej opcji BMS_Err_Stop falownik zatrzymuje współpracę z magazynem energii.</p>
+  <p>To jeden z najczęstszych błędów w hybrydach Deye. Bardzo często nie jest to uszkodzona bateria.</p>
 
-  <h2>Najczęstsze przyczyny F58</h2>
+  <h2>Najczęstsze przyczyny</h2>
   <ul>
-    <li>Zły pinout kabla CAN/RS485 lub podłączenie do złego portu</li>
-    <li>Nieprawidłowy protokół wybrany w falowniku (Pylontech / Deye / inny)</li>
+    <li>Kabel komunikacyjny w złym porcie lub zły pinout (CAN_H/CAN_L)</li>
+    <li>Nieprawidłowy protokół wybrany w falowniku</li>
     <li>Źle ustawione DIP-przełączniki lub adresy master/slave</li>
-    <li>Uszkodzony transceiver CAN/RS485 na płycie falownika lub BMS</li>
-    <li>Problem z zasilaniem izolowanym części komunikacyjnej</li>
+    <li>Bateria wyłączona lub nie działa dioda RUN</li>
+    <li>Uszkodzony transceiver CAN/RS485 na płycie</li>
     <li>Niezgodność firmware falownika i BMS</li>
   </ul>
 
-  <h2>Co sprawdzić przed wysłaniem płyty</h2>
+  <h2>Co sprawdzić od razu</h2>
   <ol>
-    <li>Czy bateria jest włączona i dioda RUN świeci</li>
-    <li>Czy w menu falownika widać jakieś dane z BMS (nawet zerowe)</li>
-    <li>Czy kabel jest wpięty w właściwy port (nie Link)</li>
-    <li>Czy protokół w falowniku zgadza się z baterią</li>
+    <li>Czy bateria jest włączona i dioda RUN świeci.</li>
+    <li>Czy w menu falownika w ogóle pojawiają się jakieś dane z BMS.</li>
+    <li>Czy kabel jest wpięty w port BMS (a nie Link).</li>
+    <li>Czy protokół w falowniku zgadza się z baterią.</li>
   </ol>
 
-  <h2>Naprawa komunikacji na poziomie komponentów</h2>
-  <p>Jeśli okablowanie i ustawienia są poprawne, a F58 zostaje, diagnozujemy transceivery, elementy ochronne (TVS) i zasilanie izolowane. Naprawiamy konkretne układy zamiast wymieniać całą płytę.</p>
+  <h2>Kiedy to już płyta</h2>
+  <p>Jeśli okablowanie, port i protokół są poprawne, a F58 zostaje — przyczyna często leży w transceiverze CAN/RS485 lub zasilaniu izolowanym na płycie. Wtedy naprawiamy konkretne elementy zamiast wymieniać całą płytę.</p>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:16px 0 24px;">
     <img src="/img/photo1.jpg" alt="Płyta Deye ESS / BMS" style="width:100%;border-radius:8px;border:1px solid #2a3544;">
     <img src="/img/photo8.jpg" alt="Szczegóły płyty BMS" style="width:100%;border-radius:8px;border:1px solid #2a3544;">
   </div>
 
-  <p><strong>Wrocław + wysyłka z całej Polski. Diagnoza zwykle w 48h.</strong></p>
   <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com</p>
   <p><a href="/bms-communication.html">Wszystko o BMS</a> | <a href="/naprawa-bms-pylontech.html">Pylontech</a> | <a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/">Strona główna</a></p>
 </body>
