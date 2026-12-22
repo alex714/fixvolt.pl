@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Błąd F56 Deye — co oznacza i co zrobić | FixVolt</title>
-  <meta name="description" content="Błąd F56 Deye oznacza zbyt niskie napięcie szyny DC (najczęściej bateria). Co sprawdzić najpierw i kiedy to już usterka płyty." />
+  <title>Błąd F56 Deye — znaczenie i diagnostyka | FixVolt</title>
+  <meta name="description" content="Błąd F56 w hybrydowych falownikach Deye oznacza zbyt niskie napięcie szyny DC. Diagnostyka baterii, BMS i toru pomiarowego." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f56-deye.html" />
   <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Błąd F56 Deye — co oznacza | FixVolt" />
+  <meta property="og:title" content="Błąd F56 Deye — diagnostyka | FixVolt" />
   <meta property="og:description" content="F56 Deye — niskie napięcie DC bus. Co sprawdzić i jak naprawić." />
   <meta property="og:url" content="https://fixvolt.pl/blad-f56-deye.html" />
   <meta property="og:type" content="website" />
@@ -15,25 +15,25 @@
   <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul,ol{margin:10px 0 16px 20px}</style>
 </head>
 <body>
-  <h1>Błąd F56 Deye — co oznacza</h1>
-  <p>W hybrydowych falownikach Deye (SG03, SG04, SG05) błąd <strong>F56</strong> oznacza zbyt niskie napięcie na szynie DC. W praktyce najczęściej oznacza to, że bateria jest mocno rozładowana albo BMS ograniczył rozładowanie.</p>
-  <p>W stringowych falownikach Deye ten sam numer często oznacza coś innego (niskie napięcie PV, typowe rano). Jeśli masz hybrydę — czytaj dalej.</p>
+  <h1>Błąd F56 Deye</h1>
+  <p>W hybrydowych falownikach Deye serii SG03, SG04 i SG05 błąd F56 oznacza zbyt niskie napięcie na szynie DC. Według dokumentacji producenta najczęstszą przyczyną jest niski stan naładowania baterii lub ograniczenie prądu rozładowania przez BMS.</p>
+  <p>W falownikach stringowych Deye (G04/G06) kod F56 ma inne znaczenie — niskie napięcie stringu PV. Poniższy opis dotyczy wyłącznie hybryd.</p>
 
-  <h2>Co sprawdzić od razu</h2>
+  <h2>Diagnostyka wstępna</h2>
   <ol>
-    <li>Napięcie na zaciskach baterii (nie tylko SOC w aplikacji).</li>
-    <li>Czy BMS w ogóle pozwala na rozładowanie (limity prądu).</li>
-    <li>Czy kable i bezpiecznik baterii są w porządku.</li>
-    <li>Czy F56 pojawia się tylko pod dużym obciążeniem (np. włączenie czajnika/pompy).</li>
+    <li>Pomiar napięcia bezpośrednio na zaciskach baterii (nie tylko wartość SOC w aplikacji).</li>
+    <li>Sprawdzenie limitów prądu ładowania i rozładowania w menu Li-BMS falownika.</li>
+    <li>Weryfikacja stanu połączeń baterii, bezpiecznika oraz przekroju przewodów.</li>
+    <li>Obserwacja, czy błąd występuje wyłącznie przy dużym obciążeniu.</li>
   </ol>
 
-  <h2>Kiedy to już nie bateria</h2>
-  <p>Jeśli napięcie baterii jest normalne, kable dobre, a F56 i tak wraca — przyczyna zwykle leży w torze pomiarowym na płycie falownika (dzielniki, wzmacniacze izolowane, zasilanie pomiaru). Wtedy wymiana całej płyty jest droga i często niepotrzebna.</p>
+  <h2>Przyczyny na płycie falownika</h2>
+  <p>Jeżeli napięcie baterii mieści się w normie, a F56 nadal się pojawia, przyczyna najczęściej znajduje się w torze pomiarowym napięcia DC. Typowe elementy to dzielniki rezystancyjne, wzmacniacze izolowane oraz układy zasilania pomiaru. W takich przypadkach wymiana całej płyty nie jest konieczna.</p>
 
-  <h2>Naprawa na poziomie komponentów</h2>
-  <p>Diagnozujemy i naprawiamy uszkodzone elementy pomiarowe zamiast wymieniać cały blok. Wysyłka z całej Polski, diagnoza zwykle w 48 godzin.</p>
+  <h2>Zakres naprawy</h2>
+  <p>Lokalizujemy i wymieniamy uszkodzone elementy toru pomiarowego. Przyjmujemy urządzenia wysyłkowo z całej Polski. Czas diagnostyki zwykle wynosi do 48 godzin od dostarczenia.</p>
 
   <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com</p>
-  <p><a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f58-bms.html">Błąd F58</a> | <a href="/">Strona główna</a></p>
+  <p><a href="/naprawa-falownika-deye.html">Naprawa falowników Deye</a> | <a href="/blad-f58-bms.html">Błąd F58</a> | <a href="/">Strona główna</a></p>
 </body>
 </html>
