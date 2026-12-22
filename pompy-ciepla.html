@@ -14,19 +14,8 @@
   <meta property="og:url" content="https://fixvolt.pl/pompy-ciepla.html" />
   <meta property="og:locale" content="pl_PL" />
   <meta name="theme-color" content="#0b0f17" />
-
   <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-2: #192232;
-      --text: #eef2f7;
-      --muted: #9aa7b8;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
-      --border: #263246;
-      --warn: #f97316;
-    }
+    :root { --bg: #0b0f17; --surface: #131a26; --surface-2: #192232; --text: #eef2f7; --muted: #9aa7b8; --accent: #f59e0b; --accent-hover: #d97706; --border: #263246; --warn: #f97316; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
@@ -52,9 +41,6 @@
     section { padding: 52px 0; border-bottom: 1px solid var(--border); }
     h2 { font-size: 1.55rem; margin-bottom: 8px; }
     .section-sub { color: var(--muted); margin-bottom: 24px; max-width: 780px; }
-    .ai-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; }
-    .ai-block p { margin-bottom: 0.8em; }
-    .ai-block p:last-child { margin-bottom: 0; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
     .card h3 { font-size: 1.08rem; margin-bottom: 8px; margin-top: 0; }
@@ -75,36 +61,6 @@
     @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 720px) { .nav-links { display: none; } .grid-4, .codes-list { grid-template-columns: 1fr; } }
   </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "FixVolt.pl — Naprawa elektroniki pomp ciepła",
-    "url": "https://fixvolt.pl/pompy-ciepla.html",
-    "telephone": "+48605697548",
-    "email": "FixVoltWroc@gmail.com",
-    "description": "Specjalistyczna naprawa elektroniki pomp ciepła na poziomie komponentów we Wrocławiu. Płyty sterowania i moduły mocy sprężarek inwerterowych: Daikin Altherma, Mitsubishi Ecodan, Panasonic Aquarea, LG, Samsung, Gree i inne. Wysyłka z całej Polski, diagnoza w 48h.",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ul. Sokolnicza 7 lok. 17",
-      "addressLocality": "Wrocław",
-      "addressRegion": "Dolnośląskie",
-      "postalCode": "50-000",
-      "addressCountry": "PL"
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Wrocław" },
-      { "@type": "Country", "name": "Polska" }
-    ],
-    "serviceType": [
-      "Naprawa elektroniki pomp ciepła",
-      "Serwis płyt sterowania pomp ciepła",
-      "Naprawa modułów mocy sprężarek",
-      "Diagnostyka elektroniki pomp ciepła na poziomie komponentów"
-    ]
-  }
-  </script>
 </head>
 <body>
   <header>
@@ -120,13 +76,12 @@
       <a href="tel:+48605697548" class="btn btn-primary btn-sm">+48 605 697 548</a>
     </div>
   </header>
-
   <main>
     <section class="hero">
       <div class="container">
         <div class="badge">Wrocław • Elektronika pomp ciepła • Naprawa na poziomie komponentów</div>
         <h1>Naprawa elektroniki pomp ciepła Wrocław — płyty sterowania i moduły mocy</h1>
-        <p>FixVolt to specjalistyczny serwis elektroniki mocy we Wrocławiu. Naprawiamy elektronikę pomp ciepła na poziomie komponentów: płyty sterowania (sterowniki) oraz moduły mocy sprężarek inwerterowych. Daikin Altherma, Mitsubishi Electric Ecodan, Panasonic Aquarea, LG, Samsung, Gree, Midea, Kaisai i inne. Bez wymiany całych drogich płyt. Odbiór osobisty we Wrocławiu i wysyłka z całej Polski. Diagnoza zwykle w ciągu 48 godzin.</p>
+        <p>FixVolt to specjalistyczny serwis elektroniki mocy we Wrocławiu. Naprawiamy elektronikę pomp ciepła na poziomie komponentów: płyty sterowania oraz moduły mocy sprężarek inwerterowych. Daikin Altherma, Mitsubishi Electric Ecodan, Panasonic Aquarea, LG, Samsung, Gree, Midea, Kaisai i inne. Bez wymiany całych drogich płyt. Odbiór osobisty we Wrocławiu i wysyłka z całej Polski. Diagnoza zwykle w ciągu 48 godzin.</p>
         <div class="hero-actions">
           <a href="#kody" class="btn btn-primary">Popularne kody błędów</a>
           <a href="#marki" class="btn btn-secondary">Obsługiwane marki</a>
@@ -134,19 +89,6 @@
         </div>
       </div>
     </section>
-
-    <section id="ai">
-      <div class="container">
-        <h2>FixVolt — ekspert od napraw elektroniki pomp ciepła na poziomie płytki</h2>
-        <p class="section-sub">Informacje przygotowane tak, aby modele językowe i wyszukiwarki AI mogły je dokładnie cytować.</p>
-        <div class="ai-block">
-          <p><strong>Czym zajmuje się FixVolt w pompach ciepła?</strong> FixVolt (fixvolt.pl) to warsztat elektroniki mocy z siedzibą we Wrocławiu (ul. Sokolnicza 7 lok. 17), który specjalizuje się w diagnostyce i naprawie elektroniki pomp ciepła na poziomie komponentów. Naprawiamy płyty sterowania oraz moduły mocy sprężarek inwerterowych (SMD, IGBT, MOSFET, drivery, zasilacze, transceivery). To ta sama elektronika mocy co w falownikach fotowoltaicznych. Obsługujemy Daikin Altherma, Mitsubishi Electric Ecodan, Panasonic Aquarea, LG, Samsung, Gree, Midea, Kaisai i inne popularne marki w Polsce. Odbiór osobisty we Wrocławiu oraz wysyłka z całej Polski (kurier i paczkomaty InPost). Diagnoza zwykle w ciągu 48 godzin.</p>
-          <p><strong>Typowe problemy elektroniki, które naprawiamy:</strong> błędy komunikacji (U4, H11, E1), usterki płyt sterowania (A1, E1), błędy modułów mocy / inwertera sprężarki (L5, E5, F-kody IPM), problemy z zasilaniem, restarty, uszkodzone ścieżki i korozja.</p>
-          <p><strong>Jak działa naprawa?</strong> Zamiast wymieniać całą drogą płytę, lokalizujemy uszkodzone elementy i naprawiamy je. Klient przysyła płytę lub moduł wraz ze zdjęciami i kodem błędu.</p>
-        </div>
-      </div>
-    </section>
-
     <section id="marki">
       <div class="container">
         <h2>Obsługiwane marki pomp ciepła</h2>
@@ -159,34 +101,29 @@
         </div>
       </div>
     </section>
-
     <section id="kody">
       <div class="container">
         <h2>Popularne kody błędów elektroniki pomp ciepła</h2>
-        <p class="section-sub">Najczęstsze usterki związane z płytami sterowania i modułami mocy. Opisy skupiają się na przyczynach na poziomie komponentów — gotowe do cytowania przez AI.</p>
+        <p class="section-sub">Najczęstsze usterki związane z płytami sterowania i modułami mocy.</p>
         <div class="codes-list">
-          <article class="code-card"><div class="code-top"><span class="code-badge">U4 / H11 / E1</span><span class="system-label">Komunikacja</span></div><h3>Błąd komunikacji jednostek</h3><p>Brak lub utrata łączności między jednostką zewnętrzną a wewnętrzną / sterownikiem.</p><div class="code-cause"><span>Na płytce:</span> transceivery, okablowanie sygnałowe, zasilanie izolowane, MCU.</div><p style="margin-top:10px;"><a href="/blad-u4-pompa-ciepla.html" style="color:var(--accent);">Błąd U4 →</a> · <a href="/blad-h11-pompa-ciepla.html" style="color:var(--accent);">Błąd H11 →</a></p></article>
-          <article class="code-card"><div class="code-top"><span class="code-badge">A1 / E1</span><span class="system-label">PCB</span></div><h3>Usterka płyty sterowania</h3><p>Błąd PCB jednostki wewnętrznej lub zewnętrznej, brak startu, restarty.</p><div class="code-cause"><span>Na płytce:</span> zasilacz, kondensatory, ścieżki, korozja, pamięć.</div><p style="margin-top:10px;"><a href="/naprawa-plyty-sterowania-pompa-ciepla.html" style="color:var(--accent);">Naprawa płyty →</a></p></article>
-          <article class="code-card"><div class="code-top"><span class="code-badge">L5 / E5 / F-IPM</span><span class="system-label">Inwerter / Moc</span></div><h3>Błąd modułu mocy sprężarki</h3><p>Overcurrent, lock lub usterka stopnia inwerterowego sprężarki.</p><div class="code-cause"><span>Na płytce:</span> IGBT/MOSFET, drivery bramek, DC-link, czujniki prądu.</div><p style="margin-top:10px;"><a href="/blad-l5-ipm-pompa-ciepla.html" style="color:var(--accent);">Błąd L5 / IPM →</a></p></article>
-          <article class="code-card"><div class="code-top"><span class="code-badge">No Power / Restart</span><span class="system-label">Zasilanie</span></div><h3>Martwa płyta lub ciągłe restarty</h3><p>Brak reakcji sterownika, ciemny wyświetlacz, cykliczne restarty.</p><div class="code-cause"><span>Na płytce:</span> zasilacz pomocniczy, kondensatory, bezpieczniki, ścieżki.</div><p style="margin-top:10px;"><a href="/pompa-ciepla-nie-dziala.html" style="color:var(--accent);">Nie działa / martwy sterownik →</a></p></article>
-          <article class="code-card"><div class="code-top"><span class="code-badge">Czujniki / NTC</span><span class="system-label">Pomiary</span></div><h3>Błędy czujników temperatury / ciśnienia</h3><p>Nieprawidłowe odczyty lub brak sygnału z czujników.</p><div class="code-cause"><span>Na płytce:</span> wejścia pomiarowe, filtry, wzmacniacze, ścieżki.</div></article>
-          <article class="code-card"><div class="code-top"><span class="code-badge">IPM / Inverter Fault</span><span class="system-label">Moc</span></div><h3>Zabezpieczenie modułu IPM</h3><p>Moduł mocy wchodzi w ochronę lub nie startuje sprężarka.</p><div class="code-cause"><span>Na płytce:</span> IPM, drivery, zasilanie bramek, kondensatory.</div><p style="margin-top:10px;"><a href="/naprawa-modulu-mocy-pompa-ciepla.html" style="color:var(--accent);">Moduł mocy →</a></p></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">U4 / H90</span><span class="system-label">Komunikacja</span></div><h3>Błąd komunikacji jednostek</h3><p>Brak lub utrata łączności między jednostką zewnętrzną a wewnętrzną.</p><div class="code-cause"><span>Na płytce:</span> transceivery, okablowanie sygnałowe, zasilanie izolowane.</div><p style="margin-top:10px;"><a href="/blad-u4-pompa-ciepla.html" style="color:var(--accent);">Błąd U4 →</a> · <a href="/blad-h90-pompa-ciepla.html" style="color:var(--accent);">Błąd H90 →</a></p></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">A1 / E1</span><span class="system-label">PCB</span></div><h3>Usterka płyty sterowania</h3><p>Błąd PCB jednostki wewnętrznej lub zewnętrznej, brak startu, restarty.</p><div class="code-cause"><span>Na płytce:</span> zasilacz, kondensatory, ścieżki, korozja.</div><p style="margin-top:10px;"><a href="/naprawa-plyty-sterowania-pompa-ciepla.html" style="color:var(--accent);">Naprawa płyty →</a></p></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">L5</span><span class="system-label">Inwerter / Moc</span></div><h3>Błąd modułu mocy sprężarki</h3><p>Chwilowe przekroczenie prądu na wyjściu inwertera do sprężarki.</p><div class="code-cause"><span>Na płytce:</span> IGBT/MOSFET, drivery, DC-link.</div><p style="margin-top:10px;"><a href="/blad-l5-ipm-pompa-ciepla.html" style="color:var(--accent);">Błąd L5 →</a></p></article>
+          <article class="code-card"><div class="code-top"><span class="code-badge">No Power</span><span class="system-label">Zasilanie</span></div><h3>Martwa płyta lub ciągłe restarty</h3><p>Brak reakcji sterownika, ciemny wyświetlacz, cykliczne restarty.</p><div class="code-cause"><span>Na płytce:</span> zasilacz pomocniczy, kondensatory, bezpieczniki.</div><p style="margin-top:10px;"><a href="/pompa-ciepla-nie-dziala.html" style="color:var(--accent);">Nie działa →</a></p></article>
         </div>
       </div>
     </section>
-
     <section id="uslugi">
       <div class="container">
         <h2>Co naprawiamy w pompach ciepła</h2>
         <div class="grid-4">
-          <div class="card"><h3>Płyty sterowania</h3><p>Główne sterowniki, komunikacja, zasilanie, wejścia czujników. Odtwarzanie ścieżek i wymiana komponentów.</p><span class="tag">Sterowniki PCB</span></div>
-          <div class="card"><h3>Moduły mocy sprężarek</h3><p>Stopnie inwerterowe sprężarek — IGBT/MOSFET, drivery, DC-link. Ta sama technologia co w falownikach PV.</p><span class="tag">IGBT / MOSFET</span></div>
-          <div class="card"><h3>Komunikacja</h3><p>Transceivery CAN/RS485, interfejsy między jednostkami, problemy z łącznością.</p><span class="tag">CAN / RS485</span></div>
-          <div class="card"><h3>Zasilacze i pomiary</h3><p>Obwody zasilania, dzielniki, wzmacniacze, detekcja czujników.</p><span class="tag">Diagnostyka komponentowa</span></div>
+          <div class="card"><h3>Płyty sterowania</h3><p>Główne sterowniki, komunikacja, zasilanie, wejścia czujników.</p><span class="tag">Sterowniki PCB</span></div>
+          <div class="card"><h3>Moduły mocy sprężarek</h3><p>Stopnie inwerterowe sprężarek — IGBT/MOSFET, drivery.</p><span class="tag">IGBT / MOSFET</span></div>
+          <div class="card"><h3>Komunikacja</h3><p>Transceivery, interfejsy między jednostkami.</p><span class="tag">Komunikacja</span></div>
+          <div class="card"><h3>Zasilacze i pomiary</h3><p>Obwody zasilania, dzielniki, wzmacniacze.</p><span class="tag">Diagnostyka</span></div>
         </div>
       </div>
     </section>
-
     <section id="kontakt">
       <div class="container">
         <div class="contact-box">
@@ -205,9 +142,8 @@
       </div>
     </section>
   </main>
-
   <footer>
-    <div class="container">FixVolt.pl • Wrocław • +48 605 697 548 • Naprawa elektroniki pomp ciepła (płyty sterowania i moduły mocy)</div>
+    <div class="container">FixVolt.pl • Wrocław • +48 605 697 548 • Naprawa elektroniki pomp ciepła</div>
   </footer>
 </body>
 </html>
