@@ -3,33 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jak wybrać serwis falowników | FixVolt</title>
-  <meta name="description" content="Na co zwracać uwagę przy wyborze serwisu falowników. Różnica między wymianą całej płyty a naprawą na poziomie komponentów. Wysyłka cała Polska." />
+  <title>Jak wybrać serwis falowników i BMS | FixVolt Wrocław</title>
+  <meta name="description" content="Jak wybrać serwis falowników hybrydowych i BMS: naprawa na poziomie komponentów vs wymiana całej płyty, kody F56/F58 i ISO, wysyłka z całej Polski." />
   <link rel="canonical" href="https://fixvolt.pl/jak-wybrac-serwis.html" />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Jak wybrać serwis falowników | FixVolt" />
-  <meta property="og:description" content="Na co zwracać uwagę przy wyborze serwisu falowników." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <meta property="og:title" content="Jak wybrać serwis falowników i BMS | FixVolt Wrocław" />
+  <meta property="og:description" content="Na co zwrócić uwagę przed oddaniem falownika lub BMS do serwisu: diagnostyka torów mocy, kopia pamięci i wysyłka z całej Polski." />
   <meta property="og:url" content="https://fixvolt.pl/jak-wybrac-serwis.html" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="FixVolt" />
   <meta property="og:locale" content="pl_PL" />
-  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px}</style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://fixvolt.pl/#organization",
+        "name": "FixVolt",
+        "url": "https://fixvolt.pl/",
+        "telephone": "+48605697548",
+        "email": "FixVoltWroc@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ul. Sokolnicza 7 lok. 17",
+          "addressLocality": "Wrocław",
+          "postalCode": "53-611",
+          "addressCountry": "PL"
+        },
+        "areaServed": "PL"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://fixvolt.pl/jak-wybrac-serwis.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Kiedy opłaca się naprawa falownika na poziomie komponentów?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "W większości przypadków usterek zasilaczy impulsowych, stopni sterowania, torów pomiarowych, rezystancji izolacji lub magistral BMS naprawa uszkodzonych elementów jest tańsza i szybsza niż wymiana całej płyty głównej."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy można wysłać falownik lub BMS kurierem z innego miasta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tak. Urządzenia przyjmujemy wysyłkowo z całej Polski po zabezpieczeniu narożników, osłonięciu złącz i dołączeniu krótkiego opisu usterki oraz kodów błędów."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Jak długo trwa wstępna diagnostyka?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Wstępną diagnostykę i wycenę realizujemy zwykle w ciągu 48 godzin od przyjęcia sprzętu."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root{--bg:#0c1016;--surface:#131a24;--border:#263244;--text:#e6edf3;--muted:#9fb0c3;--accent:#d4a017}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.68;max-width:1040px;margin:0 auto;padding:24px 18px 48px}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    h1{font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.25;margin:0 0 14px}
+    h2{font-size:1.28rem;line-height:1.35;margin:30px 0 10px;color:#fff}
+    p{margin:0 0 12px}
+    ul{margin:8px 0 18px;padding-left:22px}
+    li{margin-bottom:8px}
+    .lead{color:var(--muted);font-size:1.05rem}
+    .box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:22px 0}
+    .faq-item{border-top:1px solid var(--border);padding:12px 0}
+    .faq-item:last-of-type{border-bottom:1px solid var(--border)}
+    .faq-q{font-weight:700;color:#fff;margin-bottom:6px}
+    .nav{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.95rem}
+    .meta{color:var(--muted);font-size:.92rem}
+  </style>
 </head>
 <body>
-  <h1>Jak wybrać serwis falowników</h1>
-  <p>Większość serwisów przy błędzie typu F56 lub F58 proponuje wymianę całej płyty. To rozwiązanie szybkie, ale drogie. W wielu przypadkach wystarczy naprawić konkretne elementy.</p>
+  <main>
+    <h1>Jak wybrać serwis falowników i BMS</h1>
+    <p class="lead">Przy błędach takich jak <strong>F56</strong>, <strong>F58</strong>, brak komunikacji z baterią czy spadki rezystancji izolacji (ISO) wiele punktów od razu proponuje wymianę całej płyty. W praktyce często da się naprawić konkretne układy — pod warunkiem, że serwis ma zaplecze pomiarowe i doświadczenie.</p>
 
-  <h2>Na co zwracać uwagę</h2>
-  <ul>
-    <li><strong>Czy naprawiają na poziomie komponentów</strong> — czy tylko wymieniają całe bloki.</li>
-    <li><strong>Czy biorą urządzenia wysyłkowo</strong> — nie każdy serwis obsługuje całą Polskę.</li>
-    <li><strong>Jak szybko robią diagnozę</strong> — warto zapytać o realny czas.</li>
-    <li><strong>Czy mają doświadczenie z konkretną marką</strong> — Deye, Sofar, Growatt, Huawei różnią się od siebie.</li>
-  </ul>
+    <h2>Na co zwracać uwagę przed oddaniem sprzętu</h2>
+    <ul>
+      <li><strong>Naprawa na poziomie komponentów</strong> — weryfikacja przetwornic, driverów, tranzystorów mocy, torów pomiarowych i magistral (CAN, RS-485), a nie wyłącznie podmiana całych modułów.</li>
+      <li><strong>Kopia pamięci przed ingerencją</strong> — zrzut EEPROM/Flash przed próbami aktualizacji lub wymiany układów sterujących.</li>
+      <li><strong>Znajomość konkretnych platform</strong> — Deye, Sofar, Growatt, Huawei, Solis czy BMS pakietów bateryjnych różnią się topologią i typowymi punktami awarii.</li>
+      <li><strong>Realne terminy i wysyłka</strong> — jasne zasady przyjęcia kurierem z całej Polski oraz uczciwa informacja o czasie testów.</li>
+    </ul>
 
-  <h2>Co robimy w FixVolt</h2>
-  <p>Diagnozujemy i naprawiamy falowniki na poziomie komponentów. Nie wymieniamy całej płyty, jeśli da się naprawić uszkodzone elementy. Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w ciągu 48 godzin.</p>
+    <section class="box" aria-label="Kontakt i zakres FixVolt">
+      <h2>Co robimy w FixVolt</h2>
+      <p>Diagnozujemy i naprawiamy falowniki hybrydowe oraz elektronikę BMS na poziomie elementów. Nie wymieniamy całej płyty, jeśli uszkodzony tor można odbudować. Przyjmujemy urządzenia wysyłkowo z całej Polski; wstępna diagnoza zajmuje zwykle do 48 godzin.</p>
+      <p class="meta">
+        Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>
+        E-mail: <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a><br>
+        Adres: ul. Sokolnicza 7 lok. 17, 53-611 Wrocław
+      </p>
+    </section>
 
-  <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com<br>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</p>
-  <p><a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/blad-f58-bms.html">Błąd F58</a> | <a href="/bms-communication.html">Komunikacja BMS</a> | <a href="/">Strona główna</a></p>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq-item">
+      <div class="faq-q">Kiedy opłaca się naprawa na poziomie komponentów?</div>
+      <p>Gdy uszkodzone są sekcje zasilania, elementy wykonawcze, obwody zabezpieczeń lub interfejsy komunikacyjne, a laminat i główne układy nie są zwęglone.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Jak przygotować falownik do wysyłki kurierem?</div>
+      <p>Zabezpiecz narożniki i gniazda, dołóż grubą amortyzację wewnątrz kartonu oraz kartkę z modelem, numerem seryjnym i kodami błędów.</p>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Czy po naprawie sprzęt jest sprawdzany?</div>
+      <p>Tak — kontrolujemy napięcia, zachowanie zabezpieczeń oraz stabilność komunikacji przed wydaniem lub odesłaniem urządzenia.</p>
+    </div>
+
+    <nav class="nav" aria-label="Powiązane strony">
+      <a href="/naprawa-falownika-deye.html">Naprawa Deye</a>
+      <a href="/blad-f56-deye.html">Błąd F56</a>
+      <a href="/blad-f58-bms.html">Błąd F58</a>
+      <a href="/bms-communication.html">Komunikacja BMS</a>
+      <a href="/">Strona główna</a>
+    </nav>
+  </main>
 </body>
 </html>
