@@ -16,18 +16,19 @@
 </head>
 <body>
   <h1>Błąd F58 Deye — BMS Communication Fault</h1>
-  <p><strong>Błąd F58</strong> w hybrydach Deye oznacza <strong>BMS communication fault</strong> — utratę komunikacji między falownikiem a BMS baterii, przy włączonej opcji BMS_Err_Stop. Falownik przestaje wtedy współpracować z magazynem energii.</p>
+  <p><strong>Błąd F58</strong> w hybrydach Deye oznacza <strong>BMS communication fault</strong> — utratę komunikacji między falownikiem a BMS baterii, przy włączonej opcji BMS_Err_Stop. Falownik przestaje wtedy współpracować z magazynem energii i często przechodzi w tryb awaryjny.</p>
 
   <h2>Co sprawdzić najpierw</h2>
   <ul>
-    <li>Czy bateria jest włączona</li>
-    <li>Kabel komunikacyjny (port BMS, a nie Link)</li>
-    <li>Protokół baterii w ustawieniach falownika</li>
-    <li>Czy w menu falownika pojawiają się dane z BMS</li>
+    <li>Czy bateria jest włączona i ma odpowiednie napięcie</li>
+    <li>Kabel komunikacyjny (port BMS, a nie Link) — czy nie jest uszkodzony lub źle podłączony</li>
+    <li>Protokół baterii w ustawieniach falownika (musi pasować do modelu BMS)</li>
+    <li>Czy w menu falownika pojawiają się dane z BMS (napięcie, SOC, temperatura)</li>
+    <li>Stan złącz i ewentualne korozje na pinach</li>
   </ul>
 
-  <h2>Jeśli to nie pomaga</h2>
-  <p>Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin. Nie wymieniamy całej płyty, jeśli da się naprawić konkretne elementy.</p>
+  <h2>Jeśli komunikacja nadal nie działa</h2>
+  <p>Problem może leżeć po stronie płyty falownika (układy transceiver CAN/RS485, zasilanie interfejsu) lub samego BMS. W FixVolt diagnozujemy obie strony i naprawiamy uszkodzone elementy zamiast wymieniać całe płyty.</p>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:16px 0 24px;">
     <img src="/img/photo1.jpg" alt="Płyta Deye ESS / BMS" style="width:100%;border-radius:8px;border:1px solid #2a3544;">
