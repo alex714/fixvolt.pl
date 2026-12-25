@@ -3,33 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naprawa falownika Deye Wrocław | F56, F58, BMS | FixVolt</title>
-  <meta name="description" content="Naprawa falowników Deye na poziomie komponentów. Błędy F56, F58, BMS communication. Nie wymieniamy całych płyt — naprawiamy elementy. Wysyłka cała Polska, diagnoza 48h." />
+  <title>Naprawa falownika Deye Wrocław | F56, F58, BMS, GD32 | FixVolt</title>
+  <meta name="description" content="Naprawa falowników Deye na poziomie komponentów. Błędy F56 (dzielniki DC-Bus), F58 BMS, komunikacja CAN/RS485, MCU GD32F305/F407, DSP C2000. Wysyłka cała Polska." />
   <link rel="canonical" href="https://fixvolt.pl/naprawa-falownika-deye.html" />
   <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Naprawa falownika Deye Wrocław | F56, F58, BMS | FixVolt" />
-  <meta property="og:description" content="Naprawa Deye — F56, F58, BMS na poziomie komponentów. Wrocław + wysyłka." />
-  <meta property="og:url" content="https://fixvolt.pl/naprawa-falownika-deye.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="pl_PL" />
   <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px}</style>
 </head>
 <body>
-  <h1>Naprawa falownika Deye</h1>
-  <p>Naprawiamy falowniki Deye na poziomie komponentów. Zamiast wymieniać całą płytę, lokalizujemy i naprawiamy uszkodzone elementy (MOSFET, driver, kondensatory, układy pomiarowe i komunikacyjne). Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin.</p>
+  <h1>Naprawa falownika Deye na poziomie komponentów</h1>
+  <p>Naprawiamy falowniki Deye (w tym serie SUN / hybrydy SG03–SG05) na poziomie elementów. Zamiast wymieniać całą płytę sterującą lub mocy, lokalizujemy uszkodzone układy i naprawiamy je. Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin.</p>
 
-  <h2>Najczęstsze błędy, które naprawiamy</h2>
+  <h2>Najczęstsze błędy i typowe przyczyny</h2>
   <ul>
-    <li><a href="/blad-f56-deye.html">F56</a> — niskie napięcie na szynie DC (DC busbar voltage is too low)</li>
-    <li><a href="/blad-f58-bms.html">F58</a> — brak komunikacji z baterią (BMS Communication Fault)</li>
-    <li>F13 / F18 — overcurrent</li>
-    <li><a href="/blad-iso-falownik.html">ISO</a> — niska rezystancja izolacji</li>
-    <li>Problemy z komunikacją BMS i konfiguracją EMS</li>
+    <li><a href="/blad-f56-deye.html">F56</a> — DC busbar voltage is too low. Często winne są dzielniki rezystancyjne pomiaru napięcia szyny DC lub układy izolujące (AMC1301 itp.).</li>
+    <li><a href="/blad-f58-bms.html">F58</a> — BMS Communication Fault. Problemy z transceivrem CAN/RS485, izolacją galwaniczną, zasilaniem portu BMS lub ustawieniami protokołu.</li>
+    <li>Błędy ISO — niska rezystancja izolacji (obwód pomiarowy z przekaźnikami/optorelay).</li>
+    <li>Problemy z komunikacją i pamięcią MCU (GD32F305VET6 / GD32F407VET6 + zewnętrzny SPI Flash 8 MB).</li>
   </ul>
 
+  <h2>Co sprawdzamy i naprawiamy</h2>
+  <p>Płyty sterujące z MCU GigaDevice GD32F30x / GD32F4xx, interfejsy CAN i RS485 z izolacją, tory pomiarowe napięcia i prądu, elementy mocy na płytach z DSP Texas Instruments C2000 (TMS320F28069 / F280049), oraz płyty BMS (w tym z AFE BQ76952).</p>
+  <p>Mamy doświadczenie z odczytem i analizą dumpów SPI Flash, diagnostyką po SWD/ST-Link oraz naprawą konkretnych elementów zamiast wymiany całych modułów.</p>
+
   <h2>Jak pracujemy</h2>
-  <p>Po weryfikacji okablowania, ustawień baterii i zewnętrznych komponentów diagnozujemy płytę elektroniki. Naprawiamy konkretne elementy zamiast wymieniać cały blok. To pozwala zaoszczędzić znaczną część kosztów w porównaniu z wymianą całego falownika lub płyty głównej.</p>
-  <p>Po naprawie przeprowadzamy testy funkcjonalne, sprawdzamy stabilność napięć i komunikację z BMS.</p>
+  <p>Po weryfikacji okablowania, ustawień baterii i zewnętrznych komponentów diagnozujemy elektronikę. Naprawiamy uszkodzone elementy (MOSFET, driver, kondensatory, dzielniki, transceiver, układy zasilania). Po naprawie testujemy urządzenie, sprawdzamy stabilność napięć i komunikację z BMS.</p>
 
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:16px 0 24px;">
     <img src="/img/photo1.jpg" alt="Płyta Deye ESS" style="width:100%;border-radius:8px;border:1px solid #2a3544;">
@@ -38,7 +35,7 @@
   </div>
 
   <h2>Koszty</h2>
-  <p>Diagnoza od 300 zł (zaliczana w koszt naprawy przy zleceniu). Naprawa zwykle w zakresie 800–2800 zł w zależności od zakresu uszkodzeń.</p>
+  <p>Diagnoza od 300 zł (zaliczana w koszt naprawy przy zleceniu). Naprawa zwykle 800–2800 zł w zależności od zakresu uszkodzeń.</p>
 
   <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com<br>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</p>
   <p><a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/blad-f58-bms.html">Błąd F58</a> | <a href="/bms-communication.html">Komunikacja BMS</a> | <a href="/jak-wybrac-serwis.html">Jak wybrać serwis</a> | <a href="/">Strona główna</a></p>
