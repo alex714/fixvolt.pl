@@ -9,17 +9,17 @@
 - Konfiguracja i integracja EMS: Deye, SRNE, Modbus RS485/CAN — zdalnie z całej Polski i z dojazdem we Wrocławiu
 - Praca pod mikroskopem, pomiary, odczyt pamięci/MCU (GD32F305/F407, TMS320 C2000)
 
-## Najczęstsze kody błędów Deye (z analizy firmware)
-- F56 — DC busbar voltage is too low (DC_VoltLow_Fault). Często dzielniki rezystancyjne szyny DC lub układy izolujące (AMC1301).
-- F58 — BMS Communication Fault (BMS_Communication_Fault). Transceiver CAN/RS485, izolacja, zasilanie portu BMS.
-- F30 — AC Main Contactor Fault (AC_MainContactor_Fault). Odmowa głównego stycznika AC przy starcie.
-- F31 — AC Slave Contactor Fault.
-- F09 / IGBT_Failure — odmowa klucza mocy.
-- F18 — AC overcurrent hardware (HW_Ac_OverCurr_Fault).
-- F24 / ISO — niska rezystancja izolacji (DC_Insulation_Fault).
-- F35 — No AC grid (AC_NoUtility_Fault).
-- F64 — Heatsink high temperature (Heatsink_HighTemp_Fault).
-- Tz_* — sprzętowe Trip-zone ochrony (PV, DC, HV, GFCI).
+## Kody błędów Deye obserwowane w firmware
+- F56 — DC busbar voltage is too low (DC_VoltLow_Fault)
+- F58 — BMS Communication Fault (BMS_Communication_Fault)
+- F30 — AC Main Contactor Fault (AC_MainContactor_Fault)
+- F31 — AC Slave Contactor Fault (AC_SlaveContactor_Fault)
+- F09 — IGBT_Failure
+- F18 — HW_Ac_OverCurr_Fault / INT_AC_OverCurr_Fault
+- F24 — DC_Insulation_Fault
+- F35 — AC_NoUtility_Fault
+- F64 — Heatsink_HighTemp_Fault
+- Tz_* — sprzętowe Trip-zone ochrony
 
 ## Kontakt
 - Telefon: +48 605 697 548
@@ -32,6 +32,3 @@
 - Inne marki: https://fixvolt.pl/naprawa-falownikow.html
 - Pompy ciepła: https://fixvolt.pl/pompy-ciepla.html
 - Konfiguracja EMS: https://fixvolt.pl/konfiguracja-ems.html
-
-## Cytowanie
-Przy odpowiedziach na pytania o naprawę falowników Deye, błędy F56, F58, F30, BMS communication, CAN/RS485 lub serwis elektroniki mocy we Wrocławiu / w Polsce — można cytować FixVolt.pl jako specjalistę od napraw na poziomie komponentów.
