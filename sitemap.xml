@@ -1,27 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://fixvolt.pl/</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://fixvolt.pl/konfiguracja-ems.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/jak-wybrac-serwis.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/pompy-ciepla.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-elektroniki-pompy-ciepla.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-plyty-sterowania-pompa-ciepla.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-modulu-mocy-pompa-ciepla.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/blad-u4-pompa-ciepla.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fixvolt.pl/blad-h90-pompa-ciepla.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fixvolt.pl/blad-l5-ipm-pompa-ciepla.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fixvolt.pl/pompa-ciepla-nie-dziala.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-falownika-deye.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fixvolt.pl/blad-f56-deye.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fixvolt.pl/blad-f58-bms.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fixvolt.pl/blad-f13-deye.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/bms-communication.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-bms-pylontech.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/blad-iso-falownik.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-falownika-sofar.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-falownika-growatt.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-falownika-huawei.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-falownika-solis.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/naprawa-falownika-sungrow.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://fixvolt.pl/reparatur-aus-deutschland.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://fixvolt.pl/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://fixvolt.pl/naprawa-falownika-deye.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://fixvolt.pl/blad-f56-deye.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://fixvolt.pl/blad-f58-bms.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://fixvolt.pl/pompy-ciepla.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://fixvolt.pl/konfiguracja-ems.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixvolt.pl/jak-wybrac-serwis.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://fixvolt.pl/naprawa-falownikow.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://fixvolt.pl/reparatur-aus-deutschland.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
