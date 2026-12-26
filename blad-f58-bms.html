@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Błąd F58 Deye — BMS Communication Fault | FixVolt</title>
-  <meta name="description" content="Błąd F58 Deye oznacza BMS communication fault — utratę komunikacji z baterią. Co sprawdzić: kabel, protokół, włączenie baterii. Wysyłka cała Polska." />
+  <meta name="description" content="Błąd F58 Deye oznacza BMS communication fault — utratę komunikacji z baterią. Co sprawdzić: kabel, port, protokół, DIP. Wysyłka cała Polska, naprawa na poziomie komponentów." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f58-bms.html" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Błąd F58 Deye — BMS Communication Fault | FixVolt" />
@@ -17,25 +17,26 @@
 <body>
   <h1>Błąd F58 Deye — BMS Communication Fault</h1>
   <p><strong>Błąd F58</strong> w hybrydach Deye oznacza <strong>BMS communication fault</strong> — utratę komunikacji między falownikiem a BMS baterii, przy włączonej opcji BMS_Err_Stop. Falownik przestaje wtedy współpracować z magazynem energii i często przechodzi w tryb awaryjny.</p>
+  <p>Kod pojawia się tylko wtedy, gdy opcja BMS_Err_Stop jest aktywna. Wyłączenie tej opcji ukrywa błąd, ale nie rozwiązuje problemu komunikacji — falownik przestaje otrzymywać limity ładowania/rozładowania z baterii.</p>
 
   <h2>Co sprawdzić najpierw</h2>
   <ul>
-    <li>Czy bateria jest włączona i ma odpowiednie napięcie</li>
-    <li>Kabel komunikacyjny (port BMS, a nie Link) — czy nie jest uszkodzony lub źle podłączony</li>
-    <li>Protokół baterii w ustawieniach falownika (musi pasować do modelu BMS)</li>
-    <li>Czy w menu falownika pojawiają się dane z BMS (napięcie, SOC, temperatura)</li>
-    <li>Stan złącz i ewentualne korozje na pinach</li>
+    <li>Czy bateria (i master BMS) jest włączona i ma odpowiednie napięcie.</li>
+    <li>Kabel komunikacyjny — musi być wpięty w port <strong>BMS</strong> falownika, a nie w port Link.</li>
+    <li>Protokół baterii w ustawieniach falownika (musi dokładnie pasować do modelu BMS / baterii).</li>
+    <li>Przy kilku modułach baterii — adresy i ustawienia DIP switch mastera.</li>
+    <li>Czy w menu falownika (Li-BMS) pojawiają się aktualne dane: napięcie, SOC, temperatura, limity prądu.</li>
+    <li>Stan złączy RJ45 i ewentualne uszkodzenia pinów / korozja.</li>
   </ul>
 
   <h2>Jeśli komunikacja nadal nie działa</h2>
-  <p>Problem może leżeć po stronie płyty falownika (układy transceiver CAN/RS485, zasilanie interfejsu) lub samego BMS. W FixVolt diagnozujemy obie strony i naprawiamy uszkodzone elementy zamiast wymieniać całe płyty.</p>
+  <p>Problem może leżeć po stronie płyty falownika (transceiver CAN/RS485, izolacja galwaniczna, zasilanie interfejsu) lub samego BMS. W FixVolt diagnozujemy obie strony i naprawiamy uszkodzone elementy zamiast wymieniać całe płyty.</p>
+  <p>Typowe miejsca awarii na płytach Deye: układy transceiver, elementy izolacji, zasilanie portu BMS, problemy z MCU (GD32) i pamięcią SPI Flash.</p>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:16px 0 24px;">
-    <img src="/img/photo1.jpg" alt="Płyta Deye ESS / BMS" style="width:100%;border-radius:8px;border:1px solid #2a3544;">
-    <img src="/img/photo8.jpg" alt="Płyta BMS" style="width:100%;border-radius:8px;border:1px solid #2a3544;">
-  </div>
+  <h2>Jak pracujemy</h2>
+  <p>Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin. Po naprawie sprawdzamy stabilność komunikacji i poprawne limity z BMS.</p>
 
   <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com<br>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</p>
-  <p><a href="/bms-communication.html">Komunikacja BMS</a> | <a href="/naprawa-bms-pylontech.html">Pylontech</a> | <a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/">Strona główna</a></p>
+  <p><a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/konfiguracja-ems.html">Konfiguracja EMS</a> | <a href="/">Strona główna</a></p>
 </body>
 </html>
