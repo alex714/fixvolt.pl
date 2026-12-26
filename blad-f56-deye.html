@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Błąd F56 Deye — co oznacza i co sprawdzić | FixVolt</title>
-  <meta name="description" content="Błąd F56 Deye w hybrydach: DC busbar voltage is too low. Najpierw sprawdź napięcie baterii i ładowanie. Jeśli nie pomaga — naprawa na poziomie komponentów, wysyłka cała Polska." />
+  <meta name="description" content="Błąd F56 Deye w hybrydach: DC busbar voltage is too low. Najpierw sprawdź napięcie baterii, ładowanie i kable. Jeśli nie pomaga — możliwa naprawa na poziomie komponentów. Wysyłka cała Polska." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f56-deye.html" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Błąd F56 Deye — co oznacza | FixVolt" />
@@ -15,26 +15,33 @@
   <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px}</style>
 </head>
 <body>
-  <h1>Błąd F56 Deye — co oznacza</h1>
-  <p>W hybrydowych falownikach Deye (SG03, SG04, SG05) <strong>błąd F56</strong> oznacza <strong>DC busbar voltage is too low</strong> — zbyt niskie napięcie na szynie DC. Według instrukcji producenta najczęściej jest to niskie napięcie baterii. Falownik nie może wtedy prawidłowo pracować z magazynem energii.</p>
+  <h1>Błąd F56 Deye — co oznacza i co sprawdzić</h1>
+  <p>W hybrydowych falownikach Deye (serie SG03, SG04, SG05) <strong>błąd F56</strong> oznacza <strong>DC busbar voltage is too low</strong> — zbyt niskie napięcie na wewnętrznej szynie DC. Według instrukcji producenta najczęściej jest to niskie napięcie baterii. Falownik nie może wtedy prawidłowo pracować z magazynem energii.</p>
   <p>W falownikach stringowych Deye ten sam kod często oznacza niskie napięcie PV. Poniższy opis dotyczy hybryd.</p>
 
-  <h2>Co sprawdzić najpierw</h2>
+  <h2>Co sprawdzić najpierw (kolejność ma znaczenie)</h2>
   <ul>
-    <li>Napięcie bezpośrednio na zaciskach baterii (powinno być w zakresie roboczym dla danego modelu)</li>
-    <li>Czy bateria się ładuje (z PV lub z sieci)</li>
-    <li>Kable, złącza i bezpiecznik baterii</li>
-    <li>Czy w ustawieniach falownika wybrany jest właściwy protokół baterii</li>
-    <li>Stan BMS i komunikację z baterią</li>
+    <li>Napięcie bezpośrednio na zaciskach baterii (nie tylko to, co pokazuje BMS). Porównaj z wartością na falowniku.</li>
+    <li>Czy bateria jest włączona i czy ładuje się z PV lub z sieci.</li>
+    <li>Kable DC, złącza, bezpiecznik / wyłącznik na linii baterii — luźne lub uszkodzone połączenie daje dokładnie taki objaw.</li>
+    <li>Ustawienia progu wyłączenia (Shutdown) i restartu w menu baterii falownika.</li>
+    <li>Czy wybrany jest właściwy protokół baterii i czy komunikacja BMS w ogóle działa.</li>
   </ul>
 
-  <h2>Typowe przyczyny po stronie elektroniki</h2>
-  <p>Jeśli napięcie baterii jest prawidłowe, a błąd F56 nadal się pojawia, problem często leży w płycie falownika: uszkodzone elementy pomiarowe, kondensatory szyny DC, driverów lub układy zasilania. W takich przypadkach naprawa na poziomie komponentów jest możliwa i znacznie tańsza niż wymiana całej płyty.</p>
+  <h2>Kiedy to nie bateria, tylko płyta falownika</h2>
+  <p>Jeśli napięcie baterii jest w normie (i stabilne pod obciążeniem), a F56 nadal się pojawia, problem często leży po stronie elektroniki falownika:</p>
+  <ul>
+    <li>uszkodzone dzielniki rezystancyjne pomiaru napięcia szyny DC,</li>
+    <li>problemy z układami izolującymi pomiar (np. AMC1301 i podobne),</li>
+    <li>zużyte kondensatory na szynie DC,</li>
+    <li>awarie w torach zasilania lub driverów.</li>
+  </ul>
+  <p>W takich przypadkach naprawa na poziomie komponentów jest zwykle możliwa i znacząco tańsza niż wymiana całej płyty.</p>
 
-  <h2>Jeśli to nie pomaga</h2>
-  <p>Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin. Nie wymieniamy całej płyty, jeśli da się naprawić konkretne elementy. Po naprawie testujemy urządzenie pod obciążeniem.</p>
+  <h2>Jak pracujemy</h2>
+  <p>Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin. Nie wymieniamy całej płyty, jeśli da się naprawić konkretne elementy. Po naprawie testujemy urządzenie, sprawdzamy stabilność napięć i komunikację z BMS.</p>
 
   <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com<br>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</p>
-  <p><a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f58-bms.html">Błąd F58</a> | <a href="/bms-communication.html">Komunikacja BMS</a> | <a href="/jak-wybrac-serwis.html">Jak wybrać serwis</a> | <a href="/">Strona główna</a></p>
+  <p><a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f58-bms.html">Błąd F58 / BMS</a> | <a href="/jak-wybrac-serwis.html">Jak wybrać serwis</a> | <a href="/">Strona główna</a></p>
 </body>
 </html>
