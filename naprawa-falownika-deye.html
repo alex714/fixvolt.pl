@@ -46,11 +46,20 @@
   <p>Naprawiamy falowniki (inwertery) Deye (w tym serie SUN / hybrydy SG03–SG05) na poziomie elementów. Zamiast wymieniać całą płytę sterującą lub mocy, lokalizujemy uszkodzone układy i naprawiamy je. Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin.</p>
 
   <h2>Najczęstsze błędy i typowe przyczyny</h2>
+  <p>Kody błędów z analizy firmware (dump SPI Flash) i praktyki serwisowej:</p>
   <ul>
-    <li><a href="/blad-f56-deye.html">F56</a> — DC busbar voltage is too low. Często winne są dzielniki rezystancyjne pomiaru napięcia szyny DC lub układy izolujące (AMC1301 itp.).</li>
-    <li><a href="/blad-f58-bms.html">F58</a> — BMS Communication Fault. Problemy z transceivrem CAN/RS485, izolacją galwaniczną, zasilaniem portu BMS lub ustawieniami protokołu.</li>
-    <li>F30 — AC Main Contactor Fault. Odmowa głównego stycznika/przekaźnika AC przy starcie (samotest). Zwykle uszkodzone przekaźniki AC lub układ sterowania nimi. Pojawia się od razu po podaniu AC, zanim falownik spróbuje wejść w sieć.</li>
-    <li>Błędy ISO — niska rezystancja izolacji (obwód pomiarowy z przekaźnikami/optorelay).</li>
+    <li><a href="/blad-f56-deye.html">F56</a> — DC busbar voltage is too low (<code>DC_VoltLow_Fault</code>). Często winne są dzielniki rezystancyjne pomiaru napięcia szyny DC lub układy izolujące (AMC1301 itp.).</li>
+    <li><a href="/blad-f58-bms.html">F58</a> — BMS Communication Fault (<code>BMS_Communication_Fault</code>). Problemy z transceivrem CAN/RS485, izolacją galwaniczną, zasilaniem portu BMS lub ustawieniami protokołu.</li>
+    <li>F30 — AC Main Contactor Fault (<code>AC_MainContactor_Fault</code>). Odmowa głównego stycznika/przekaźnika AC przy starcie (samotest). Zwykle uszkodzone przekaźniki AC lub układ sterowania nimi. Pojawia się od razu po podaniu AC.</li>
+    <li>F31 — AC Slave Contactor Fault (<code>AC_SlaveContactor_Fault</code>). Odmowa pomocniczego stycznika AC.</li>
+    <li>F09 / IGBT_Failure — odmowa klucza mocy lub modułu IGBT (przebicie, przerwa, desaturacja).</li>
+    <li>F13 — Working mode change. Zwykle po zmianie ustawień sieci lub trybu baterii; często samoczynnie znika.</li>
+    <li>F18 — AC overcurrent hardware (<code>HW_Ac_OverCurr_Fault</code> / <code>INT_AC_OverCurr_Fault</code>). Przeciążenie lub zwarcie po stronie AC.</li>
+    <li>F24 / ISO — niska rezystancja izolacji (<code>DC_Insulation_Fault</code>). Obwód pomiarowy z przekaźnikami/optorelay lub rzeczywisty upływ.</li>
+    <li>F35 — No AC grid (<code>AC_NoUtility_Fault</code>). Brak lub nieprawidłowe parametry sieci.</li>
+    <li>F42 / F47 / F48 — napięcie lub częstotliwość sieci poza zakresem (<code>AC_UV_UnderVolt_Fault</code>, <code>AC_OverFreq_Fault</code>, <code>AC_UnderFreq_Fault</code>).</li>
+    <li>F64 — Heatsink high temperature (<code>Heatsink_HighTemp_Fault</code>). Przegrzanie radiatora.</li>
+    <li>Tz_* (Trip-zone) — sprzętowe blokady nadprądowe (PV, DC, HV, GFCI) na poziomie komparatorów MCU.</li>
     <li>Problemy z komunikacją i pamięcią MCU (GD32F305VET6 / GD32F407VET6 + zewnętrzny SPI Flash 8 MB).</li>
   </ul>
 
