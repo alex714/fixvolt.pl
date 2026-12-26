@@ -14,6 +14,32 @@
   <meta property="og:url" content="https://fixvolt.pl/pompy-ciepla.html" />
   <meta property="og:locale" content="pl_PL" />
   <meta name="theme-color" content="#0b0f17" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Naprawa elektroniki pomp ciepła",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "FixVolt",
+      "url": "https://fixvolt.pl/",
+      "telephone": "+48605697548",
+      "email": "FixVoltWroc@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ul. Sokolnicza 7 lok. 17",
+        "addressLocality": "Wrocław",
+        "postalCode": "53-611",
+        "addressCountry": "PL"
+      }
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Wrocław" },
+      { "@type": "Country", "name": "Polska" }
+    ],
+    "description": "Naprawa płyt sterowania i modułów mocy sprężarek inwerterowych pomp ciepła (Daikin Altherma, Mitsubishi Ecodan, Panasonic Aquarea, LG, Samsung, Gree, Midea, Kaisai) na poziomie komponentów."
+  }
+  </script>
   <style>
     :root { --bg: #0b0f17; --surface: #131a26; --surface-2: #192232; --text: #eef2f7; --muted: #9aa7b8; --accent: #f59e0b; --accent-hover: #d97706; --border: #263246; --warn: #f97316; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,6 +84,7 @@
     .contact-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
     .contact-lines { display: flex; flex-direction: column; gap: 6px; }
     footer { padding: 26px 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+    footer a { color: var(--accent); }
     @media (max-width: 960px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 720px) { .nav-links { display: none; } .grid-4, .codes-list { grid-template-columns: 1fr; } }
   </style>
@@ -132,7 +159,7 @@
             <p class="section-sub" style="margin-bottom:6px;">Podaj markę, model, kod błędu i zdjęcia płytki. Diagnoza zwykle w 48h.</p>
             <strong>Telefon: <a href="tel:+48605697548">+48 605 697 548</a></strong>
             <strong>E-mail: <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a></strong>
-            <strong>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</strong>
+            <strong>Adres: ul. Sokolnicza 7 lok. 17, 53-611 Wrocław</strong>
           </div>
           <div class="hero-actions">
             <a href="tel:+48605697548" class="btn btn-primary">Zadzwoń</a>
@@ -143,7 +170,15 @@
     </section>
   </main>
   <footer>
-    <div class="container">FixVolt.pl • Wrocław • +48 605 697 548 • Naprawa elektroniki pomp ciepła</div>
+    <div class="container">
+      <p style="margin-bottom:8px;">
+        <a href="/naprawa-falownika-deye.html">Naprawa Deye</a> ·
+        <a href="/konfiguracja-ems.html">Konfiguracja EMS</a> ·
+        <a href="/jak-wybrac-serwis.html">Jak wybrać serwis</a> ·
+        <a href="/">Strona główna</a>
+      </p>
+      FixVolt.pl • Wrocław • +48 605 697 548 • Naprawa elektroniki pomp ciepła
+    </div>
   </footer>
 </body>
 </html>
