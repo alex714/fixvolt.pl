@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Błąd F30 Deye (AC_MainContactor_Fault) | FixVolt</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Błąd F30 w falowniku Deye: AC_MainContactor_Fault. Problem z głównym przekaźnikiem AC. Firmware lub uszkodzenie stycznika. Diagnostyka i naprawa." />
+  <meta name="description" content="Błąd F30 w falowniku Deye: AC_MainContactor_Fault. Główny stycznik AC. Często firmware, czasem uszkodzenie przekaźnika. Co sprawdzają na forach i co robić." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f30-deye.html" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Błąd F30 Deye (AC_MainContactor_Fault)" />
@@ -25,50 +25,41 @@
   <img src="/img/P1060430.JPG" alt="Płyta mocy otwartego falownika Deye: przekaźniki AC, kondensatory elektrolityczne, dławik toroidalny, okablowanie siłowe" width="800">
   <p style="font-size:0.85rem;color:#888;margin-top:-8px;">Płyta mocy. Widoczne przekaźniki (w tym niebieski AC), rząd kondensatorów elektrolitycznych, dławik toroidalny i okablowanie siłowe.</p>
 
-  <h2>Przyczyny</h2>
-
-  <h3>Firmware</h3>
-  <p>F30 może pojawić się po aktualizacji, po zaniku sieci lub po zmianie ustawień. Producent wydaje poprawki firmware korygujące sterowanie stycznikiem AC. W takich przypadkach wystarczy wgrać właściwą wersję HMI/MAIN dla danego modelu.</p>
+  <h2>Co wynika z forów i praktyki</h2>
+  <p>Na forach (DIY Solar, dy-support.org, Photovoltaikforum, Reddit) F30 pojawia się regularnie. Najczęstsze obserwacje:</p>
   <ul>
-    <li>Zapisz model i wersje HMI / MAIN.</li>
-    <li>Nie wgrywaj przypadkowych plików.</li>
-    <li>Plik bierz od sprzedawcy lub oficjalnego serwisu.</li>
+    <li>Często po zaniku sieci lub krótkiej przerwie w zasilaniu.</li>
+    <li>W wielu przypadkach pomaga aktualizacja firmware (Deye pushuje zdalnie po podaniu SN loggera).</li>
+    <li>Zalecenie z instrukcji i supportu: 3× restart + przywrócenie ustawień fabrycznych.</li>
+    <li>Jeśli po tym błąd zostaje — problem sprzętowy (stycznik lub sterowanie).</li>
   </ul>
 
-  <h3>Przekaźnik AC</h3>
-  <p>Jeśli po aktualizacji firmware i restarcie F30 pozostaje — przyczyną jest główny przekaźnik AC lub jego obwód sterowania. Kontakty mogą być zużyte, sklejone lub mieć zwiększoną rezystancję.</p>
+  <h2>Kolejność działań</h2>
+
+  <h3>1. Restart i ustawienia fabryczne</h3>
+  <p>Wyłącz falownik, odłącz baterię i sieć na kilka minut. Włącz w prawidłowej kolejności. Powtórz do 3 razy. Przywróć ustawienia fabryczne (kod 9999 w menu).</p>
+
+  <h3>2. Firmware</h3>
+  <p>Jeśli błąd zostaje — skontaktuj się z sprzedawcą lub supportem Deye. Podaj model, SN i wersje HMI/MAIN. W wielu zgłoszeniach zdalna aktualizacja lub korekta ze strony Deye usuwa problem.</p>
   <ul>
-    <li>Błąd pojawia się przy starcie lub próbie podłączenia do sieci.</li>
-    <li>Pozostaje po restartach i sprawdzeniu okablowania.</li>
+    <li>Nie wgrywaj przypadkowych plików z internetu.</li>
   </ul>
-  <p>Naprawa na poziomie komponentów: wymiana lub regeneracja przekaźnika.</p>
+
+  <h3>3. Sprzęt</h3>
+  <p>Jeśli po prawidłowej aktualizacji i restarcie F30 nadal występuje — przyczyną jest główny przekaźnik AC lub jego obwód sterowania. Kontakty mogą być sklejone lub zużyte.</p>
 
   <img src="/img/P1060457.JPG" alt="Fragment płyty sterującej falownika Deye: elementy SMD, układy scalone, kwarc" width="800">
   <p style="font-size:0.85rem;color:#888;margin-top:-8px;">Fragment płyty sterującej (MCU): elementy SMD, układy scalone, kwarc. Sekcja logiki, nie płyta mocy.</p>
-
-  <h2>Sprawdzenie kontaktów przekaźnika</h2>
-  <div class="warning">
-    <p>Falownik zawiera wysokie napięcie. Odłącz od sieci, baterii i paneli. Odczekaj 5–10 minut. Bez doświadczenia z elektroniką mocy nie otwieraj obudowy.</p>
-  </div>
-
-  <h3>Oględziny</h3>
-  <p>Na płycie mocy znajdź główny przekaźnik AC. Sprawdź kontakty na podpalenie, stopienie, pęknięcia i sklejenie.</p>
-
-  <h3>Pomiar</h3>
-  <ul>
-    <li>Kontakty siłowe w stanie spoczynku: rozwarcie. Niska rezystancja oznacza sklejenie.</li>
-    <li>Cewka: typowo dziesiątki–setki Ω. Obwód otwarty lub ~0 Ω — uszkodzenie cewki.</li>
-  </ul>
 
   <h2>Sprawdzenie bez otwierania</h2>
   <ul>
     <li>Kolejność faz i przewód neutralny.</li>
     <li>Porty Grid / Load.</li>
-    <li>Pełny restart: wyłączenie, odłączenie baterii i sieci na kilka minut, włączenie w prawidłowej kolejności.</li>
+    <li>Czy błąd pojawia się tylko po zaniku sieci.</li>
   </ul>
 
   <h2>Naprawa</h2>
-  <p>Jeśli po aktualizacji firmware F30 pozostaje — problem w przekaźniku lub płycie. Na gwarancji zgłoś do sprzedawcy. Po gwarancji przyjmujemy wysyłkowo. Diagnoza zwykle 48 godzin.</p>
+  <p>Na gwarancji — zgłoś do sprzedawcy. Po gwarancji przyjmujemy wysyłkowo. Diagnoza zwykle 48 godzin. Naprawiamy na poziomie komponentów (wymiana lub regeneracja przekaźnika).</p>
 
   <div class="cta">
     <p><strong>Telefon:</strong> <a href="tel:+48605697548">+48 605 697 548</a><br>
