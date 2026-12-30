@@ -3,61 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Błąd F30 Deye (AC_MainContactor_Fault) — przekaźnik AC, firmware | FixVolt</title>
-  <meta name="description" content="Błąd F30 w falowniku Deye: AC_MainContactor_Fault. Dwa główne powody — problem z głównym przekaźnikiem (stycznikiem) AC lub oprogramowanie. Co sprawdzić, kiedy aktualizacja firmware leczy, kiedy potrzebna naprawa kontaktów. Wysyłka cała Polska." />
+  <title>Błąd F30 Deye — co to jest i jak naprawić | Przekaźnik AC lub firmware | FixVolt</title>
+  <meta name="description" content="Błąd F30 w falowniku Deye (AC_MainContactor_Fault). Bardzo częsta usterka. Dwa główne powody: problem z oprogramowaniem (firmware) lub z głównym przekaźnikiem AC. Jak sprawdzić i kiedy wysłać do naprawy. Zdjęcia płyty." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f30-deye.html" />
   <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Błąd F30 Deye (AC_MainContactor_Fault) | FixVolt" />
-  <meta property="og:description" content="Szczegółowe wyjaśnienie błędu F30 w Deye: główny przekaźnik AC lub firmware. Diagnostyka i naprawa." />
+  <meta property="og:title" content="Błąd F30 Deye — co to i jak naprawić" />
+  <meta property="og:description" content="Popularna usterka F30 w Deye: firmware albo przekaźnik AC. Wyjaśnienie i naprawa." />
   <meta property="og:url" content="https://fixvolt.pl/blad-f30-deye.html" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pl_PL" />
-  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} h3{font-size:1.1rem;margin:20px 0 8px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px} img{max-width:100%;height:auto;border-radius:8px;margin:16px 0} .cta{background:#161d27;border:1px solid #2a3544;padding:16px;border-radius:8px;margin:24px 0}</style>
+  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} h3{font-size:1.1rem;margin:20px 0 8px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px} img{max-width:100%;height:auto;border-radius:8px;margin:16px 0} .cta{background:#161d27;border:1px solid #2a3544;padding:16px;border-radius:8px;margin:24px 0} .highlight{background:#1a2332;padding:12px 16px;border-left:3px solid #d4a017;margin:16px 0}</style>
 </head>
 <body>
-  <h1>Błąd F30 w falowniku Deye — AC_MainContactor_Fault</h1>
-  <p>W hybrydowych falownikach Deye (SUN, SG03, SG04, SG05 i podobne) <strong>błąd F30</strong> oznacza <strong>AC_MainContactor_Fault</strong> — problem z głównym przekaźnikiem (stycznikiem) po stronie sieci AC. To jedna z najczęstszych usterek, z którą trafiają do nas urządzenia.</p>
-  <p>W innych produktach Deye (np. magazynach energii BOS) ten sam numer błędu może oznaczać coś innego. Tu mówimy o falownikach hybrydowych.</p>
+  <h1>Błąd F30 w falowniku Deye — co to jest i jak z tym walczyć</h1>
 
-  <img src="/img/P1060430.JPG" alt="Rozłożony falownik Deye — płyta mocy z widocznymi przekaźnikami AC (główny stycznik, kontakty)" width="800">
-  <img src="/img/P1060457.JPG" alt="Elementy na płycie falownika Deye — układ sterowania i elementy mocy, miejsce przekaźnika AC" width="800">
+  <div class="highlight">
+    <p><strong>F30 (AC_MainContactor_Fault)</strong> — to jedna z najczęstszych usterek w hybrydowych falownikach Deye. Oznacza problem z głównym przekaźnikiem (stycznikiem), który łączy falownik z siecią AC.</p>
+  </div>
 
-  <h2>Dwa główne warianty błędu F30</h2>
-  <p>Z praktyki wynika, że w większości przypadków są dwa typowe scenariusze:</p>
+  <p>Ludzie często pytają: „co to za błąd i czy da się naprawić?”. Odpowiedź: tak, w większości przypadków da się. Są dwa główne powody.</p>
 
-  <h3>1. Oprogramowanie (firmware) — często leczy aktualizacja</h3>
-  <p>W wielu egzemplarzach F30 pojawia się po aktualizacji, po zaniku sieci, po zmianie ustawień lub po dłuższej pracy. Chiński producent (Deye) regularnie wypuszcza poprawki firmware, które korygują logikę sterowania głównym stycznikiem AC. W takich przypadkach wystarczy wgrać właściwą wersję HMI/MAIN (często tę, którą rekomenduje dystrybutor lub serwis Deye dla danego modelu i daty produkcji).</p>
+  <img src="/img/P1060430.JPG" alt="Otwarty falownik Deye — płyta mocy z widocznymi przekaźnikami AC (główny stycznik)" width="800">
+  <p style="font-size:0.9rem;color:#8b9bb4;margin-top:-8px;">Na zdjęciu: rozłożony falownik Deye. Widać przekaźniki (w tym główny AC — niebieski i szare).</p>
+
+  <h2>Dwa najczęstsze powody błędu F30</h2>
+
+  <h3>1. Oprogramowanie (firmware) — najpierw to sprawdź</h3>
+  <p>W wielu przypadkach F30 pojawia się po aktualizacji, po zaniku prądu, po zmianie ustawień albo po dłuższej pracy. Chiński producent (Deye) wypuszcza poprawki firmware, które korygują sterowanie głównym stycznikiem. Wtedy wystarczy wgrać właściwą wersję oprogramowania (HMI i MAIN).</p>
   <ul>
-    <li>Zapisz dokładny model falownika, wersje HMI i MAIN oraz kiedy błąd się pojawił.</li>
-    <li>Nie wgrywaj przypadkowych plików z internetu — źle dobrana wersja może pogorszyć sytuację.</li>
-    <li>Najbezpieczniej poprosić o plik sprzedawcę, instalatora lub oficjalny serwis.</li>
+    <li>Zapisz model falownika i aktualne wersje HMI / MAIN.</li>
+    <li>Nie wgrywaj przypadkowych plików z internetu — zła wersja może pogorszyć sytuację.</li>
+    <li>Najlepiej poprosić o plik sprzedawcę, instalatora albo oficjalny serwis Deye.</li>
   </ul>
 
-  <h3>2. Fizyczny problem z przekaźnikiem (kontaktami stycznika)</h3>
-  <p>Jeśli po prawidłowej aktualizacji firmware i pełnym restarcie F30 nadal wraca, przyczyną jest najczęściej sam <strong>główny przekaźnik AC</strong> (main contactor) lub jego obwód sterowania. Kontakty mogą się zużyć, skleić, mieć zwiększoną rezystancję lub być źle sterowane przez płytę.</p>
-  <p>Typowe objawy przy fizycznej usterce:</p>
+  <h3>2. Fizyczny problem z przekaźnikiem (kontaktami)</h3>
+  <p>Jeśli po prawidłowej aktualizacji firmware i pełnym restarcie błąd F30 nadal wraca — najczęściej winny jest sam <strong>główny przekaźnik AC</strong> albo jego obwód sterowania. Kontakty mogą się zużyć, skleić albo mieć złą rezystancję.</p>
+  <p>Typowe objawy:</p>
   <ul>
-    <li>Błąd pojawia się zaraz po starcie lub przy próbie podłączenia do sieci.</li>
-    <li>Wraca nawet po wielu próbach restartu i sprawdzeniu okablowania.</li>
-    <li>Czasem słychać kliknięcie stycznika, ale falownik i tak zgłasza F30.</li>
+    <li>Błąd pojawia się zaraz po włączeniu albo przy próbie podłączenia do sieci.</li>
+    <li>Wraca nawet po wielu restartach i sprawdzeniu kabli.</li>
+    <li>Czasem słychać kliknięcie stycznika, ale falownik i tak pokazuje F30.</li>
   </ul>
-  <p>W takich przypadkach naprawiamy na poziomie komponentów — wymieniamy lub regenerujemy przekaźnik i sprawdzamy układ sterowania, zamiast wymieniać całą płytę mocy. Na zdjęciu powyżej widać typowe miejsce przekaźników na płycie mocy otwartego falownika Deye.</p>
+  <p>W takich przypadkach naprawiamy na poziomie komponentów — wymieniamy lub regenerujemy przekaźnik, zamiast wymieniać całą drogą płytę mocy.</p>
 
-  <h2>Co sprawdzić samodzielnie (bezpiecznie)</h2>
+  <img src="/img/P1060457.JPG" alt="Zbliżenie płyty falownika Deye — elementy sterowania i mocy, miejsce przekaźnika AC" width="800">
+
+  <h2>Co możesz sprawdzić sam (bezpiecznie)</h2>
   <ul>
     <li>Kolejność faz i poprawność przewodu neutralnego.</li>
     <li>Czy nie pomylono portów Grid i Load (częsty błąd przy montażu).</li>
-    <li>Pozycję przełącznika sieć/agregat (jeśli jest).</li>
-    <li>Pełny restart: wyłączenie falownika, odłączenie baterii i sieci na kilka minut, potem włączenie w prawidłowej kolejności.</li>
-    <li>Czy błąd pojawia się tylko przy określonych warunkach (po zaniku sieci, przy wysokim obciążeniu itp.).</li>
+    <li>Pełny restart: wyłącz falownik, odłącz baterię i sieć na kilka minut, potem włącz w prawidłowej kolejności.</li>
+    <li>Czy błąd pojawia się tylko w określonych warunkach (po zaniku sieci, przy dużym obciążeniu).</li>
   </ul>
 
-  <h2>Kiedy warto wysłać do naprawy</h2>
-  <p>Jeśli instalacja jest sprawdzona, aktualizacja firmware nie pomogła (lub nie ma oficjalnej poprawki dla Twojego egzemplarza), a F30 wraca — najprawdopodobniej problem leży w przekaźniku lub płycie. Nie otwieraj obudowy samodzielnie. Na gwarancji najpierw zgłoś do sprzedawcy. Po gwarancji przyjmujemy urządzenia wysyłkowo z całej Polski.</p>
+  <h2>Kiedy warto wysłać do nas</h2>
+  <p>Jeśli instalacja jest sprawdzona, aktualizacja firmware nie pomogła, a F30 wraca — najprawdopodobniej problem leży w przekaźniku. Nie otwieraj obudowy samodzielnie. Na gwarancji najpierw zgłoś do sprzedawcy. Po gwarancji przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin.</p>
 
   <div class="cta">
     <h2>Naprawa błędu F30 Deye</h2>
-    <p>Diagnozujemy, czy to kwestia oprogramowania, czy fizycznego przekaźnika AC. Naprawiamy na poziomie komponentów. Diagnoza zwykle w 48 godzin.</p>
+    <p>Sprawdzamy, czy to oprogramowanie, czy fizyczny przekaźnik AC. Naprawiamy na poziomie komponentów — bez wymiany całej płyty, jeśli da się uratować.</p>
     <p><strong>Telefon:</strong> <a href="tel:+48605697548">+48 605 697 548</a><br>
     <strong>E-mail:</strong> <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a><br>
     Adres: ul. Sokolnicza 7 lok. 17, 53-611 Wrocław<br>
