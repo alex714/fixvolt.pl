@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Błąd F30 Deye — co to jest i jak naprawić | Przekaźnik AC lub firmware | FixVolt</title>
-  <meta name="description" content="Błąd F30 w falowniku Deye (AC_MainContactor_Fault). Bardzo częsta usterka. Dwa główne powody: problem z oprogramowaniem (firmware) lub z głównym przekaźnikiem AC. Jak sprawdzić i kiedy wysłać do naprawy. Zdjęcia płyty." />
+  <meta name="description" content="Błąd F30 w falowniku Deye (AC_MainContactor_Fault). Bardzo częsta usterka. Dwa główne powody: problem z oprogramowaniem (firmware) lub z głównym przekaźnikiem AC. Jak sprawdzić kontakty i kiedy wysłać do naprawy." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f30-deye.html" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Błąd F30 Deye — co to i jak naprawić" />
-  <meta property="og:description" content="Popularna usterka F30 w Deye: firmware albo przekaźnik AC. Wyjaśnienie i naprawa." />
+  <meta property="og:description" content="Popularna usterka F30 w Deye: firmware albo przekaźnik AC. Wyjaśnienie, jak sprawdzić i naprawa." />
   <meta property="og:url" content="https://fixvolt.pl/blad-f30-deye.html" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pl_PL" />
-  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} h3{font-size:1.1rem;margin:20px 0 8px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px} img{max-width:100%;height:auto;border-radius:8px;margin:16px 0} .cta{background:#161d27;border:1px solid #2a3544;padding:16px;border-radius:8px;margin:24px 0} .highlight{background:#1a2332;padding:12px 16px;border-left:3px solid #d4a017;margin:16px 0}</style>
+  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} h3{font-size:1.1rem;margin:20px 0 8px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px} img{max-width:100%;height:auto;border-radius:8px;margin:16px 0} .cta{background:#161d27;border:1px solid #2a3544;padding:16px;border-radius:8px;margin:24px 0} .highlight{background:#1a2332;padding:12px 16px;border-left:3px solid #d4a017;margin:16px 0} .warning{background:#2a1a1a;padding:12px 16px;border-left:3px solid #e74c3c;margin:16px 0}</style>
 </head>
 <body>
   <h1>Błąd F30 w falowniku Deye — co to jest i jak z tym walczyć</h1>
@@ -48,7 +48,28 @@
 
   <img src="/img/P1060457.JPG" alt="Zbliżenie płyty falownika Deye — elementy sterowania i mocy, miejsce przekaźnika AC" width="800">
 
-  <h2>Co możesz sprawdzić sam (bezpiecznie)</h2>
+  <h2>Jak sprawdzić kontakty przekaźnika</h2>
+  <div class="warning">
+    <p><strong>Uwaga bezpieczeństwa:</strong> Falownik ma wysokie napięcie. Odłącz go od sieci, baterii i paneli. Poczekaj co najmniej 5–10 minut, żeby kondensatory się rozładowały. Jeśli nie masz doświadczenia z elektroniką mocy — lepiej nie otwieraj obudowy i wyślij urządzenie do serwisu.</p>
+  </div>
+
+  <h3>1. Oględziny</h3>
+  <p>Na otwartej płycie mocy znajdź główny przekaźnik AC (często większy, niebieski, szary lub czarny). Sprawdź:</p>
+  <ul>
+    <li>Czy kontakty nie są podpalone, czarne lub stopione.</li>
+    <li>Czy nie ma śladów łuku lub pęknięć.</li>
+    <li>Czy mechanicznie nie są sklejone.</li>
+  </ul>
+
+  <h3>2. Pomiar multimetrem</h3>
+  <p>Ustaw multimetr na pomiar rezystancji (Ω) lub dzwonek.</p>
+  <ul>
+    <li><strong>Kontakty siłowe:</strong> W stanie spoczynku (przekaźnik nie działa) między normalnie otwartymi kontaktami powinien być rozwarcie (nieskończoność). Jeśli pokazuje niską rezystancję lub dzwoni — kontakty są sklejone. To częsta przyczyna F30.</li>
+    <li><strong>Cewka przekaźnika:</strong> Zmierz rezystancję cewki. Zwykle to dziesiątki–setki omów. Obwód otwarty lub prawie zero oznacza uszkodzoną cewkę.</li>
+  </ul>
+  <p>Czasem pomaga delikatne ręczne „przekliknięcie” przekaźnika (przy pełnym odłączeniu zasilania) i ponowny pomiar.</p>
+
+  <h2>Co możesz sprawdzić sam bez otwierania (bezpiecznie)</h2>
   <ul>
     <li>Kolejność faz i poprawność przewodu neutralnego.</li>
     <li>Czy nie pomylono portów Grid i Load (częsty błąd przy montażu).</li>
@@ -57,7 +78,7 @@
   </ul>
 
   <h2>Kiedy warto wysłać do nas</h2>
-  <p>Jeśli instalacja jest sprawdzona, aktualizacja firmware nie pomogła, a F30 wraca — najprawdopodobniej problem leży w przekaźniku. Nie otwieraj obudowy samodzielnie. Na gwarancji najpierw zgłoś do sprzedawcy. Po gwarancji przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin.</p>
+  <p>Jeśli instalacja jest sprawdzona, aktualizacja firmware nie pomogła, a F30 wraca — najprawdopodobniej problem leży w przekaźniku. Nie otwieraj obudowy samodzielnie, jeśli nie jesteś pewien. Na gwarancji najpierw zgłoś do sprzedawcy. Po gwarancji przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin. Naprawiamy na poziomie komponentów — często wystarczy wymiana lub regeneracja samego przekaźnika.</p>
 
   <div class="cta">
     <h2>Naprawa błędu F30 Deye</h2>
