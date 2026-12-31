@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naprawa falownika Deye Wrocław | F56, F58, BMS, GD32 | FixVolt</title>
-  <meta name="description" content="Naprawa falowników i inwerterów Deye na poziomie komponentów. Błędy F56 (dzielniki DC-Bus), F58 BMS, komunikacja CAN/RS485, MCU GD32F305/F407, DSP C2000. Wysyłka cała Polska." />
+  <title>Naprawa falownika Deye Wrocław | F55, F56, F58, BMS, GD32 | FixVolt</title>
+  <meta name="description" content="Naprawa falowników i inwerterów Deye na poziomie komponentów. Błędy F55/F56 (dzielniki DC-Bus), F58 BMS, komunikacja CAN/RS485, MCU GD32F305/F407, DSP C2000. Wysyłka cała Polska." />
   <link rel="canonical" href="https://fixvolt.pl/naprawa-falownika-deye.html" />
   <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Naprawa falownika Deye Wrocław | F56, F58, BMS, GD32 | FixVolt" />
-  <meta property="og:description" content="Naprawa falowników Deye na poziomie komponentów: F56, F58, CAN/RS485, GD32F305/F407, TMS320 C2000, BMS BQ76952. Wrocław i wysyłka cała Polska." />
+  <link rel="stylesheet" href="/style.css" />
+  <meta property="og:title" content="Naprawa falownika Deye Wrocław | F55, F56, F58, BMS, GD32 | FixVolt" />
+  <meta property="og:description" content="Naprawa falowników Deye na poziomie komponentów: F55, F56, F58, CAN/RS485, GD32F305/F407, TMS320 C2000, BMS BQ76952. Wrocław i wysyłka cała Polska." />
   <meta property="og:url" content="https://fixvolt.pl/naprawa-falownika-deye.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FixVolt" />
@@ -39,29 +40,66 @@
     "description": "Diagnostyka i naprawa falowników Deye (SUN, hybrydy SG03–SG05) oraz płyt BMS na poziomie komponentów. Wysyłka z całej Polski, diagnoza zwykle w 48h."
   }
   </script>
-  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px} img{max-width:100%;height:auto;border-radius:8px;margin:16px 0}</style>
 </head>
 <body>
-  <h1>Naprawa falownika Deye na poziomie komponentów</h1>
-  <p>Naprawiamy falowniki (inwertery) Deye (w tym serie SUN / hybrydy SG03–SG05) na poziomie elementów. Zamiast wymieniać całą płytę sterującą lub mocy, lokalizujemy uszkodzone komponenty i wymieniamy je.</p>
-  <img src="/img/P1060430.JPG" alt="Otwarty falownik Deye — płyta mocy i sterowania" width="800">
-  <img src="/img/P1060457.JPG" alt="Elementy mocy i układ na płycie falownika Deye" width="800">
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">FIX<span>VOLT</span></a>
+      <nav class="nav-links">
+        <a href="/">Główna</a>
+        <a href="/blad-f55-deye.html">F55</a>
+        <a href="/blad-f56-deye.html">F56</a>
+        <a href="/pompy-ciepla.html">Pompy</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="tel:+48605697548" class="btn">+48 605 697 548</a>
+    </div>
+  </header>
 
-  <h2>Typowe problemy</h2>
-  <ul>
-    <li>Błąd F56 (DC busbar voltage too low) — często dzielniki napięcia, kondensatory lub układy pomiarowe.</li>
-    <li>Błąd F58 / problemy BMS — komunikacja CAN/RS485, transceivery, izolacja.</li>
-    <li>Problemy z pamięcią i MCU (GD32F305VET6 / GD32F407VET6 + zewnętrzny SPI Flash).</li>
-  </ul>
+  <main class="container" style="padding-top: 24px;">
+    <h1>Naprawa falownika Deye na poziomie komponentów</h1>
+    <p>Naprawiamy falowniki (inwertery) Deye (w tym serie SUN / hybrydy SG03–SG05) na poziomie elementów. Zamiast wymieniać całą płytę sterującą lub mocy, lokalizujemy uszkodzone komponenty i wymieniamy je.</p>
+    <img src="/img/P1060430.JPG" alt="Otwarty falownik Deye — płyta mocy i sterowania" width="800">
+    <img src="/img/P1060457.JPG" alt="Elementy mocy i układ na płycie falownika Deye" width="800">
 
-  <h2>Co sprawdzamy i naprawiamy</h2>
-  <p>Płyty sterujące z MCU GigaDevice GD32F30x / GD32F4xx, interfejsy CAN i RS485 z izolacją, tory pomiarowe napięcia i prądu, elementy mocy na płytach z DSP Texas Instruments C2000, oraz płyty BMS.</p>
-  <p>Mamy doświadczenie z odczytem i analizą dumpów SPI Flash, diagnostyką po SWD/ST-Link oraz naprawą konkretnych elementów zamiast wymiany całych modułów.</p>
+    <h2>Typowe problemy</h2>
+    <ul>
+      <li>Błąd <a href="/blad-f55-deye.html">F55</a> (DC busbar voltage too high) — dzielniki, kondensatory lub układy pomiarowe szyny DC.</li>
+      <li>Błąd <a href="/blad-f56-deye.html">F56</a> (DC busbar voltage too low) — często dzielniki napięcia, kondensatory lub układy pomiarowe.</li>
+      <li>Błąd <a href="/blad-f58-bms.html">F58</a> / problemy BMS — komunikacja CAN/RS485, transceivery, izolacja.</li>
+      <li>Problemy z pamięcią i MCU (GD32F305VET6 / GD32F407VET6 + zewnętrzny SPI Flash).</li>
+    </ul>
 
-  <h2>Jak pracujemy</h2>
-  <p>Po weryfikacji okablowania, ustawień baterii i zewnętrznych komponentów diagnozujemy elektronikę. Naprawiamy uszkodzone elementy. Po naprawie testujemy urządzenie, sprawdzamy stabilność napięć i komunikację z BMS.</p>
+    <h2>Co sprawdzamy i naprawiamy</h2>
+    <p>Płyty sterujące z MCU GigaDevice GD32F30x / GD32F4xx, interfejsy CAN i RS485 z izolacją, tory pomiarowe napięcia i prądu, elementy mocy na płytach z DSP Texas Instruments C2000, oraz płyty BMS.</p>
+    <p>Mamy doświadczenie z odczytem i analizą dumpów SPI Flash, diagnostyką po SWD/ST-Link oraz naprawą konkretnych elementów zamiast wymiany całych modułów.</p>
 
-  <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a><br>Adres: ul. Sokolnicza 7 lok. 17, 53-611 Wrocław</p>
-  <p><a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/blad-f58-bms.html">Błąd F58</a> | <a href="/konfiguracja-ems.html">Konfiguracja EMS</a> | <a href="/">Strona główna</a></p>
+    <div class="check-block">
+      <h2 style="margin-top:0;">Co sprawdzić przed wysyłką</h2>
+      <ul>
+        <li>Napięcie baterii i stringów PV (czy w normie).</li>
+        <li>Kable DC, złącza, bezpieczniki.</li>
+        <li>Ustawienia protokołu baterii i progi ładowania/wyłączenia.</li>
+        <li>Czy błąd pojawia się zaraz po starcie czy pod obciążeniem.</li>
+      </ul>
+    </div>
+
+    <h2>Jak pracujemy</h2>
+    <p>Po weryfikacji okablowania, ustawień baterii i zewnętrznych komponentów diagnozujemy elektronikę. Naprawiamy uszkodzone elementy. Po naprawie testujemy urządzenie, sprawdzamy stabilność napięć i komunikację z BMS.</p>
+
+    <div class="cta" id="kontakt">
+      <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a><br>Adres: ul. Sokolnicza 7 lok. 17, 53-611 Wrocław</p>
+      <div class="actions">
+        <a href="mailto:FixVoltWroc@gmail.com?subject=Zgłoszenie%20Deye" class="btn">Wyślij zgłoszenie</a>
+        <a href="tel:+48605697548" class="btn btn-outline">Zadzwoń</a>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;"><a href="/blad-f55-deye.html">Błąd F55</a> | <a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/blad-f58-bms.html">Błąd F58</a> | <a href="/konfiguracja-ems.html">Konfiguracja EMS</a> | <a href="/">Strona główna</a></p>
+  </main>
+
+  <footer>
+    <div class="container">FixVolt · Wrocław · Naprawa falowników i elektroniki mocy na poziomie komponentów · Wysyłka cała Polska</div>
+  </footer>
 </body>
 </html>
