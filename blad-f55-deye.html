@@ -43,6 +43,7 @@
         <a href="/">Główna</a>
         <a href="/naprawa-falownika-deye.html">Deye</a>
         <a href="/pompy-ciepla.html">Pompy</a>
+        <a href="/konfiguracja-ems.html">EMS</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
       <a href="tel:+48605697548" class="btn">+48 605 697 548</a>
@@ -55,6 +56,10 @@
     <p><strong>Błąd F55 w hybrydowych falownikach Deye (SG03/SG04/SG05) oznacza zbyt wysokie napięcie na wewnętrznej szynie DC (DC busbar voltage is too high).</strong> Najczęściej jest to wysokie napięcie baterii, zbyt długi string PV (szczególnie w zimnie) lub błędne ustawienia ładowania. Falownik wyłącza się dla ochrony elementów mocy.</p>
     <p>Aktualizacja: grudzień 2026. Opis dotyczy typowych przypadków z praktyki serwisowej.</p>
 
+    <div class="note" style="background:#1a1508;border-left:3px solid var(--accent);padding:12px 14px;margin:16px 0;font-size:0.9rem;">
+      <strong>Uwaga do rewizji / firmware:</strong> W części konturów, opisów i starszych firmware F55 pojawia się również jako skutek przepiecia (burza, udar), awarii szyny lub problemów z izolacją. Zawsze weryfikuj po faktach (napięcia, izolacja, stan MOV/GDT), a nie tylko po kodzie.
+    </div>
+
     <h2>Co sprawdzić najpierw</h2>
     <div class="check-block">
       <ul>
@@ -64,6 +69,22 @@
         <li>Czy bateria nie jest przeładowana lub czy protokół BMS jest prawidłowy.</li>
         <li>Kable DC i złącza — luźne połączenie może dawać fałszywe odczyty.</li>
       </ul>
+    </div>
+
+    <h2>Tabela: Symptom → Węzeł → Zamer przed lutowaniem</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Symptom / Objaw</th><th>Węzeł</th><th>Zamer przed lutowaniem</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>F55 po burzy / udarze</td><td>Wejście AC / EMI / MOV / GDT</td><td>Stan MOV, GDT, filtr EMI; izolacja AC≥1–2 MΩ</td></tr>
+          <tr><td>F55 przy wysokim SOC / pełnej baterii</td><td>SMPS / DC-DC / szyna DC</td><td>Napięcie szyny DC, kondensatory, dzielniki</td></tr>
+          <tr><td>F55 pod obciążeniem / startem</td><td>IPM / IGBT / drivery</td><td>Stan driverów, izolacja bramki, rezystancja IPM</td></tr>
+          <tr><td>F55 + inne błędy izolacji</td><td>Izolacja / megoomierz</td><td>Izolacja DC/AC ≥1–2 MΩ (megoomierz)</td></tr>
+          <tr><td>F55 + problemy komunikacji</td><td>RS485 / CAN / BMS</td><td>Transceivery, izolacja, terminacja, protokół</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <h2>Kiedy to nie ustawienia, tylko płyta falownika</h2>
@@ -76,7 +97,19 @@
     </ul>
     <p>W takich przypadkach naprawa na poziomie komponentów jest zwykle możliwa i tańsza niż wymiana całej płyty.</p>
 
-    <div class="cta">
+    <div class="check-block">
+      <h2 style="margin-top:0;">Co przyślać Markowi przed wysyłką</h2>
+      <ul>
+        <li>Zdjęcie tabliczki znamionowej (model + SN).</li>
+        <li>Stan bezpieczników / wyłączników DC i AC.</li>
+        <li>Zamery napięć faz (jeśli dostępne) i izolacji (megoomierz, jeśli robiony).</li>
+        <li>Krótki opis: kiedy pojawia się F55 (po burzy, przy pełnej baterii, pod obciążeniem, zawsze).</li>
+        <li>Zdjęcia płyt (jeśli urządzenie już otwarte) — opcjonalnie.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:0.85rem;color:var(--muted);">Telefon: <a href="tel:+48605697548">+48 605 697 548</a> (Marek, przyjęcie zgłoszeń / faktury)</p>
+    </div>
+
+    <div class="cta" id="kontakt">
       <h2>Potrzebujesz konkretnej diagnostyki?</h2>
       <p>Jeśli podstawowe sprawdzenia nie pomogły — wyślij urządzenie. Diagnoza zwykle w 48 godzin. Nie wymieniamy całej płyty, jeśli da się naprawić konkretne elementy. Po naprawie testujemy napięcia i komunikację z BMS.</p>
       <p><strong>Telefon:</strong> <a href="tel:+48605697548">+48 605 697 548</a><br>
@@ -88,7 +121,15 @@
       </div>
     </div>
 
-    <p style="margin-top:20px;"><a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/blad-f58-bms.html">Błąd F58 / BMS</a> | <a href="/">Strona główna</a></p>
+    <p style="margin-top:20px;">
+      <a href="/naprawa-falownika-deye.html">Naprawa Deye</a> |
+      <a href="/blad-f56-deye.html">Błąd F56</a> |
+      <a href="/blad-f58-bms.html">Błąd F58 / BMS</a> |
+      <a href="/blad-f30-deye.html">Błąd F30</a> |
+      <a href="/konfiguracja-ems.html">EMS / Modbus RS485/CAN</a> |
+      <a href="/pompy-ciepla.html">Pompy ciepła</a> |
+      <a href="/">Strona główna</a>
+    </p>
   </main>
 
   <footer>
