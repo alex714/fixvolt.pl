@@ -1,16 +1,18 @@
 # FixVolt.pl
 
-> Specjalistyczny serwis elektroniki mocy we Wrocławiu. Naprawa falowników PV i hybrydowych (Deye, Sofar, Growatt, Solis, Huawei) oraz płyt BMS na poziomie komponentów. Konfiguracja EMS.
+> Specjalistyczny serwis elektroniki mocy we Wrocławiu. Naprawa falowników PV i hybrydowych (Deye, Sofar, Growatt, Solis, Huawei, Voltronic, SRNE) oraz płyt BMS/BESS na poziomie komponentów. Płyty sterowania i moduły mocy pomp ciepła. Konfiguracja EMS / Modbus RS485/CAN.
 
 ## Główne strony
-- [Strona główna](https://fixvolt.pl/): Serwis falowników i BMS we Wrocławiu.
-- [Naprawa Deye](https://fixvolt.pl/naprawa-falownika-deye.html): Naprawa falowników Deye na poziomie komponentów.
-- [Błąd F55 Deye](https://fixvolt.pl/blad-f55-deye.html): Co oznacza i co sprawdzić przy błędzie F55 (DC bus too high).
-- [Błąd F56 Deye](https://fixvolt.pl/blad-f56-deye.html): Co oznacza i co sprawdzić przy błędzie F56.
-- [Błąd F58 / BMS](https://fixvolt.pl/blad-f58-bms.html): Problemy z komunikacją BMS.
+- [Strona główna](https://fixvolt.pl/): Serwis falowników, BMS/BESS i elektroniki pomp ciepła we Wrocławiu.
+- [Naprawa Deye](https://fixvolt.pl/naprawa-falownika-deye.html): Naprawa falowników Deye na poziomie komponentów (F55, F56, F58, GD32, BMS).
+- [Błąd F55 Deye](https://fixvolt.pl/blad-f55-deye.html): DC busbar voltage too high — co sprawdzić, tabela symptom-śwezeł-zamer.
+- [Błąd F56 Deye](https://fixvolt.pl/blad-f56-deye.html): DC busbar voltage too low.
+- [Błąd F58 / BMS](https://fixvolt.pl/blad-f58-bms.html): Problemy z komunikacją BMS (CAN/RS485).
+- [Konfiguracja EMS](https://fixvolt.pl/konfiguracja-ems.html): EMS, Modbus RS485/CAN, Deye, SRNE.
+- [Pompy ciepła](https://fixvolt.pl/pompy-ciepla.html): Elektronika pomp ciepła (H90, U4, L5/IPM).
 - [Jak wybrać serwis](https://fixvolt.pl/jak-wybrac-serwis.html): Na co zwracać uwagę przy wyborze serwisu.
 
 ## Kontakt
-Telefon: +48 605 697 548
+Telefon: +48 605 697 548 (Marek, przyjęcie zgłoszeń / faktury)
 E-mail: FixVoltWroc@gmail.com
 Adres: ul. Sokolnicza 7 lok. 17, Wrocław
