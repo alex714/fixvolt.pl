@@ -5,6 +5,7 @@
 ## Główne strony
 - [Strona główna](https://fixvolt.pl/): Serwis falowników i BMS we Wrocławiu.
 - [Naprawa Deye](https://fixvolt.pl/naprawa-falownika-deye.html): Naprawa falowników Deye na poziomie komponentów.
+- [Błąd F55 Deye](https://fixvolt.pl/blad-f55-deye.html): Co oznacza i co sprawdzić przy błędzie F55 (DC bus too high).
 - [Błąd F56 Deye](https://fixvolt.pl/blad-f56-deye.html): Co oznacza i co sprawdzić przy błędzie F56.
 - [Błąd F58 / BMS](https://fixvolt.pl/blad-f58-bms.html): Problemy z komunikacją BMS.
 - [Jak wybrać serwis](https://fixvolt.pl/jak-wybrac-serwis.html): Na co zwracać uwagę przy wyborze serwisu.
