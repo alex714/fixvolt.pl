@@ -8,66 +8,95 @@
   <meta name="description" content="Błąd F30 w falowniku Deye: AC_MainContactor_Fault. Główny stycznik AC. Często firmware, czasem uszkodzenie przekaźnika. Co sprawdzają na forach i co robić." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f30-deye.html" />
   <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="/style.css" />
   <meta property="og:title" content="Błąd F30 Deye (AC_MainContactor_Fault)" />
   <meta property="og:description" content="F30 w Deye: główny przekaźnik AC. Firmware lub styki." />
   <meta property="og:url" content="https://fixvolt.pl/blad-f30-deye.html" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="pl_PL" />
-  <style>body{font-family:system-ui;background:#000;color:#fff;line-height:1.6;max-width:900px;margin:0 auto;padding:24px} a{color:#d4a017} h1{font-size:1.75rem;margin-bottom:16px;font-weight:600} h2{font-size:1.25rem;margin:32px 0 12px;font-weight:600} h3{font-size:1.05rem;margin:24px 0 8px;font-weight:600} p{margin-bottom:12px} ul{margin:8px 0 16px 20px} img{max-width:100%;height:auto;margin:16px 0} .note{background:#111;padding:12px 16px;border-left:2px solid #d4a017;margin:16px 0;font-size:0.95rem} .warning{background:#1a0a0a;padding:12px 16px;border-left:2px solid #c00;margin:16px 0} .cta{background:#111;border:1px solid #222;padding:20px;margin:32px 0}</style>
 </head>
 <body>
-  <h1>Błąd F30 Deye — AC_MainContactor_Fault</h1>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">FIX<span>VOLT</span></a>
+      <nav class="nav-links">
+        <a href="/">Główna</a>
+        <a href="/naprawa-falownika-deye.html">Deye</a>
+        <a href="/blad-f55-deye.html">F55</a>
+        <a href="/blad-f56-deye.html">F56</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="tel:+48605697548" class="btn">+48 605 697 548</a>
+    </div>
+  </header>
 
-  <div class="note">
-    <p>F30 oznacza AC_MainContactor_Fault — usterkę głównego stycznika (przekaźnika) po stronie sieci AC w hybrydowych falownikach Deye.</p>
-  </div>
+  <main class="container" style="padding-top: 24px;">
+    <span class="code-badge">F30</span>
+    <h1 style="margin-top:10px;">Błąd F30 Deye — AC_MainContactor_Fault</h1>
 
-  <img src="/img/P1060430.JPG" alt="Płyta mocy otwartego falownika Deye: przekaźniki AC, kondensatory elektrolityczne, dławik toroidalny, okablowanie siłowe" width="800">
-  <p style="font-size:0.85rem;color:#888;margin-top:-8px;">Płyta mocy. Widoczne przekaźniki (w tym niebieski AC), rząd kondensatorów elektrolitycznych, dławik toroidalny i okablowanie siłowe.</p>
+    <div class="check-block">
+      <p>F30 oznacza AC_MainContactor_Fault — usterkę głównego stycznika (przekaźnika) po stronie sieci AC w hybrydowych falownikach Deye.</p>
+    </div>
 
-  <h2>Co wynika z forów i praktyki</h2>
-  <p>Na forach (DIY Solar, dy-support.org, Photovoltaikforum, Reddit) F30 pojawia się regularnie. Najczęstsze obserwacje:</p>
-  <ul>
-    <li>Często po zaniku sieci lub krótkiej przerwie w zasilaniu.</li>
-    <li>W wielu przypadkach pomaga aktualizacja firmware (Deye pushuje zdalnie po podaniu SN loggera).</li>
-    <li>Zalecenie z instrukcji i supportu: 3× restart + przywrócenie ustawień fabrycznych.</li>
-    <li>Jeśli po tym błąd zostaje — problem sprzętowy (stycznik lub sterowanie).</li>
-  </ul>
+    <img src="/img/P1060430.JPG" alt="Płyta mocy otwartego falownika Deye: przekaźniki AC, kondensatory elektrolityczne, dławik toroidalny, okablowanie siłowe" width="800">
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:-8px;">Płyta mocy. Widoczne przekaźniki (w tym niebieski AC), rząd kondensatorów elektrolitycznych, dławik toroidalny i okablowanie siłowe.</p>
 
-  <h2>Kolejność działań</h2>
+    <h2>Co wynika z forów i praktyki</h2>
+    <p>Na forach (DIY Solar, dy-support.org, Photovoltaikforum, Reddit) F30 pojawia się regularnie. Najczęstsze obserwacje:</p>
+    <ul>
+      <li>Często po zaniku sieci lub krótkiej przerwie w zasilaniu.</li>
+      <li>W wielu przypadkach pomaga aktualizacja firmware (Deye pushuje zdalnie po podaniu SN loggera).</li>
+      <li>Zalecenie z instrukcji i supportu: 3× restart + przywrócenie ustawień fabrycznych.</li>
+      <li>Jeśli po tym błąd zostaje — problem sprzętowy (stycznik lub sterowanie).</li>
+    </ul>
 
-  <h3>1. Restart i ustawienia fabryczne</h3>
-  <p>Wyłącz falownik, odłącz baterię i sieć na kilka minut. Włącz w prawidłowej kolejności. Powtórz do 3 razy. Przywróć ustawienia fabryczne (kod 9999 w menu).</p>
+    <h2>Kolejność działań</h2>
+    <h3>1. Restart i ustawienia fabryczne</h3>
+    <p>Wyłącz falownik, odłącz baterię i sieć na kilka minut. Włącz w prawidłowej kolejności. Powtórz do 3 razy. Przywróć ustawienia fabryczne (kod 9999 w menu).</p>
 
-  <h3>2. Firmware</h3>
-  <p>Jeśli błąd zostaje — skontaktuj się z sprzedawcą lub supportem Deye. Podaj model, SN i wersje HMI/MAIN. W wielu zgłoszeniach zdalna aktualizacja lub korekta ze strony Deye usuwa problem.</p>
-  <ul>
-    <li>Nie wgrywaj przypadkowych plików z internetu.</li>
-  </ul>
+    <h3>2. Firmware</h3>
+    <p>Jeśli błąd zostaje — skontaktuj się z sprzedawcą lub supportem Deye. Podaj model, SN i wersje HMI/MAIN. W wielu zgłoszeniach zdalna aktualizacja lub korekta ze strony Deye usuwa problem.</p>
+    <ul><li>Nie wgrywaj przypadkowych plików z internetu.</li></ul>
 
-  <h3>3. Sprzęt</h3>
-  <p>Jeśli po prawidłowej aktualizacji i restarcie F30 nadal występuje — przyczyną jest główny przekaźnik AC lub jego obwód sterowania. Kontakty mogą być sklejone lub zużyte.</p>
+    <h3>3. Sprzęt</h3>
+    <p>Jeśli po prawidłowej aktualizacji i restarcie F30 nadal występuje — przyczyną jest główny przekaźnik AC lub jego obwód sterowania. Kontakty mogą być sklejone lub zużyte.</p>
 
-  <img src="/img/P1060457.JPG" alt="Fragment płyty sterującej falownika Deye: elementy SMD, układy scalone, kwarc" width="800">
-  <p style="font-size:0.85rem;color:#888;margin-top:-8px;">Fragment płyty sterującej (MCU): elementy SMD, układy scalone, kwarc. Sekcja logiki, nie płyta mocy.</p>
+    <img src="/img/P1060457.JPG" alt="Fragment płyty sterującej falownika Deye: elementy SMD, układy scalone, kwarc" width="800">
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:-8px;">Fragment płyty sterującej (MCU): elementy SMD, układy scalone, kwarc. Sekcja logiki, nie płyta mocy.</p>
 
-  <h2>Sprawdzenie bez otwierania</h2>
-  <ul>
-    <li>Kolejność faz i przewód neutralny.</li>
-    <li>Porty Grid / Load.</li>
-    <li>Czy błąd pojawia się tylko po zaniku sieci.</li>
-  </ul>
+    <h2>Sprawdzenie bez otwierania</h2>
+    <ul>
+      <li>Kolejność faz i przewód neutralny.</li>
+      <li>Porty Grid / Load.</li>
+      <li>Czy błąd pojawia się tylko po zaniku sieci.</li>
+    </ul>
 
-  <h2>Naprawa</h2>
-  <p>Na gwarancji — zgłoś do sprzedawcy. Po gwarancji przyjmujemy wysyłkowo. Diagnoza zwykle 48 godzin. Naprawiamy na poziomie komponentów (wymiana lub regeneracja przekaźnika).</p>
+    <h2>Naprawa</h2>
+    <p>Na gwarancji — zgłoś do sprzedawcy. Po gwarancji przyjmujemy wysyłkowo. Diagnoza zwykle 48 godzin. Naprawiamy na poziomie komponentów (wymiana lub regeneracja przekaźnika).</p>
 
-  <div class="cta">
-    <p><strong>Telefon:</strong> <a href="tel:+48605697548">+48 605 697 548</a><br>
-    <strong>E-mail:</strong> <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a><br>
-    ul. Sokolnicza 7 lok. 17, 53-611 Wrocław<br>
-    Wysyłka z całej Polski.</p>
-  </div>
+    <div class="cta" id="kontakt">
+      <p><strong>Telefon:</strong> <a href="tel:+48605697548">+48 605 697 548</a><br>
+      <strong>E-mail:</strong> <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a><br>
+      ul. Sokolnicza 7 lok. 17, 53-611 Wrocław<br>
+      Wysyłka z całej Polski.</p>
+      <div class="actions">
+        <a href="mailto:FixVoltWroc@gmail.com?subject=Zgłoszenie%20F30%20Deye" class="btn">Wyślij zgłoszenie</a>
+        <a href="tel:+48605697548" class="btn btn-outline">Zadzwoń</a>
+      </div>
+    </div>
 
-  <p><a href="/naprawa-falownika-deye.html">Naprawa falowników Deye</a> | <a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/blad-f58-bms.html">Błąd F58 / BMS</a> | <a href="/">Strona główna</a></p>
+    <p style="margin-top:20px;">
+      <a href="/naprawa-falownika-deye.html">Naprawa falowników Deye</a> |
+      <a href="/blad-f55-deye.html">Błąd F55</a> |
+      <a href="/blad-f56-deye.html">Błąd F56</a> |
+      <a href="/blad-f58-bms.html">Błąd F58 / BMS</a> |
+      <a href="/konfiguracja-ems.html">EMS / Modbus</a> |
+      <a href="/">Strona główna</a>
+    </p>
+  </main>
+
+  <footer>
+    <div class="container">FixVolt · Wrocław · Naprawa falowników i elektroniki mocy na poziomie komponentów · Wysyłka cała Polska</div>
+  </footer>
 </body>
 </html>
