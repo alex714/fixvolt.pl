@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Błąd F55 Deye — co oznacza i co sprawdzić | FixVolt</title>
+  <meta name="description" content="Błąd F55 Deye (DC busbar voltage too high). Najpierw sprawdź napięcie baterii i PV. Jeśli nie pomaga — możliwa naprawa płyty. Diagnoza 48h, wysyłka cała Polska." />
+  <link rel="canonical" href="https://fixvolt.pl/blad-f55-deye.html" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="/style.css" />
+  <meta property="og:title" content="Błąd F55 Deye — co oznacza | FixVolt" />
+  <meta property="og:description" content="F55 Deye — DC busbar voltage is too high. Co sprawdzić najpierw." />
+  <meta property="og:url" content="https://fixvolt.pl/blad-f55-deye.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="pl_PL" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{
+      "@type": "Question",
+      "name": "Co oznacza błąd F55 w falowniku Deye?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Błąd F55 w hybrydowych falownikach Deye oznacza zbyt wysokie napięcie na wewnętrznej szynie DC (DC busbar voltage is too high). Najczęściej wynika z wysokiego napięcia baterii lub PV. W części przypadków przyczyną jest uszkodzenie elektroniki falownika."
+      }
+    },{
+      "@type": "Question",
+      "name": "Co sprawdzić przy błędzie F55 Deye?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sprawdź napięcie baterii i stringów PV, ustawienia ładowania oraz czy nie ma zbyt wielu paneli w szeregu. Jeśli napięcia są w normie, a błąd zostaje — prawdopodobna usterka płyty falownika."
+      }
+    }]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">FIX<span>VOLT</span></a>
+      <nav class="nav-links">
+        <a href="/">Główna</a>
+        <a href="/naprawa-falownika-deye.html">Deye</a>
+        <a href="/pompy-ciepla.html">Pompy</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="tel:+48605697548" class="btn">+48 605 697 548</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 24px;">
+    <span class="code-badge">F55</span>
+    <h1 style="margin-top:10px;">Błąd F55 Deye — co oznacza i co sprawdzić</h1>
+    <p><strong>Błąd F55 w hybrydowych falownikach Deye (SG03/SG04/SG05) oznacza zbyt wysokie napięcie na wewnętrznej szynie DC (DC busbar voltage is too high).</strong> Najczęściej jest to wysokie napięcie baterii, zbyt długi string PV (szczególnie w zimnie) lub błędne ustawienia ładowania. Falownik wyłącza się dla ochrony elementów mocy.</p>
+    <p>Aktualizacja: grudzień 2026. Opis dotyczy typowych przypadków z praktyki serwisowej.</p>
+
+    <h2>Co sprawdzić najpierw</h2>
+    <div class="check-block">
+      <ul>
+        <li>Napięcie baterii bezpośrednio na zaciskach i w menu falownika (porównaj).</li>
+        <li>Napięcie stringów PV (Voc) — szczególnie przy niskiej temperaturze. Zbyt dużo paneli w szeregu = F55.</li>
+        <li>Ustawienia progu ładowania / equalization / float w menu baterii.</li>
+        <li>Czy bateria nie jest przeładowana lub czy protokół BMS jest prawidłowy.</li>
+        <li>Kable DC i złącza — luźne połączenie może dawać fałszywe odczyty.</li>
+      </ul>
+    </div>
+
+    <h2>Kiedy to nie ustawienia, tylko płyta falownika</h2>
+    <p>Jeśli napięcia baterii i PV są w dopuszczalnym zakresie, a F55 nadal się pojawia, problem często leży po stronie elektroniki:</p>
+    <ul>
+      <li>uszkodzone dzielniki rezystancyjne pomiaru napięcia szyny DC,</li>
+      <li>problemy z układami izolującymi pomiar (AMC1301 i podobne),</li>
+      <li>zużyte lub uszkodzone kondensatory na szynie DC,</li>
+      <li>awarie w torach zasilania lub driverów.</li>
+    </ul>
+    <p>W takich przypadkach naprawa na poziomie komponentów jest zwykle możliwa i tańsza niż wymiana całej płyty.</p>
+
+    <div class="cta">
+      <h2>Potrzebujesz konkretnej diagnostyki?</h2>
+      <p>Jeśli podstawowe sprawdzenia nie pomogły — wyślij urządzenie. Diagnoza zwykle w 48 godzin. Nie wymieniamy całej płyty, jeśli da się naprawić konkretne elementy. Po naprawie testujemy napięcia i komunikację z BMS.</p>
+      <p><strong>Telefon:</strong> <a href="tel:+48605697548">+48 605 697 548</a><br>
+      <strong>E-mail:</strong> <a href="mailto:FixVoltWroc@gmail.com">FixVoltWroc@gmail.com</a><br>
+      Adres: ul. Sokolnicza 7 lok. 17, Wrocław. Wysyłka z całej Polski.</p>
+      <div class="actions">
+        <a href="mailto:FixVoltWroc@gmail.com?subject=Zgłoszenie%20F55%20Deye" class="btn">Wyślij zgłoszenie</a>
+        <a href="tel:+48605697548" class="btn btn-outline">Zadzwoń</a>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;"><a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/blad-f58-bms.html">Błąd F58 / BMS</a> | <a href="/">Strona główna</a></p>
+  </main>
+
+  <footer>
+    <div class="container">FixVolt · Wrocław · Naprawa falowników i elektroniki mocy na poziomie komponentów · Wysyłka cała Polska</div>
+  </footer>
+</body>
+</html>
