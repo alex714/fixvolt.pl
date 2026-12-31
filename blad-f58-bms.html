@@ -7,36 +7,72 @@
   <meta name="description" content="Błąd F58 Deye oznacza BMS communication fault — utratę komunikacji z baterią. Co sprawdzić: kabel, port, protokół, DIP. Wysyłka cała Polska, naprawa na poziomie komponentów." />
   <link rel="canonical" href="https://fixvolt.pl/blad-f58-bms.html" />
   <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="/style.css" />
   <meta property="og:title" content="Błąd F58 Deye — BMS Communication Fault | FixVolt" />
   <meta property="og:description" content="F58 Deye — BMS communication fault. Co sprawdzić najpierw." />
   <meta property="og:url" content="https://fixvolt.pl/blad-f58-bms.html" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pl_PL" />
-  <style>body{font-family:system-ui;background:#0c1016;color:#e6edf3;line-height:1.65;max-width:1100px;margin:0 auto;padding:20px} a{color:#d4a017} h1{font-size:1.8rem;margin-bottom:16px} h2{font-size:1.3rem;margin:28px 0 10px} p{margin-bottom:12px} ul{margin:10px 0 16px 20px}</style>
 </head>
 <body>
-  <h1>Błąd F58 Deye — BMS Communication Fault</h1>
-  <p><strong>Błąd F58</strong> w hybrydach Deye oznacza <strong>BMS communication fault</strong> — utratę komunikacji między falownikiem a BMS baterii, przy włączonej opcji BMS_Err_Stop. Falownik przestaje wtedy współpracować z magazynem energii i często przechodzi w tryb awaryjny.</p>
-  <p>Kod pojawia się tylko wtedy, gdy opcja BMS_Err_Stop jest aktywna. Wyłączenie tej opcji ukrywa błąd, ale nie rozwiązuje problemu komunikacji — falownik przestaje otrzymywać limity ładowania/rozładowania z baterii.</p>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">FIX<span>VOLT</span></a>
+      <nav class="nav-links">
+        <a href="/">Główna</a>
+        <a href="/naprawa-falownika-deye.html">Deye</a>
+        <a href="/konfiguracja-ems.html">EMS</a>
+        <a href="/blad-f55-deye.html">F55</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <a href="tel:+48605697548" class="btn">+48 605 697 548</a>
+    </div>
+  </header>
 
-  <h2>Co sprawdzić najpierw</h2>
-  <ul>
-    <li>Czy bateria (i master BMS) jest włączona i ma odpowiednie napięcie.</li>
-    <li>Kabel komunikacyjny — musi być wpięty w port <strong>BMS</strong> falownika, a nie w port Link.</li>
-    <li>Protokół baterii w ustawieniach falownika (musi dokładnie pasować do modelu BMS / baterii).</li>
-    <li>Przy kilku modułach baterii — adresy i ustawienia DIP switch mastera.</li>
-    <li>Czy w menu falownika (Li-BMS) pojawiają się aktualne dane: napięcie, SOC, temperatura, limity prądu.</li>
-    <li>Stan złączy RJ45 i ewentualne uszkodzenia pinów / korozja.</li>
-  </ul>
+  <main class="container" style="padding-top: 24px;">
+    <span class="code-badge">F58</span>
+    <h1 style="margin-top:10px;">Błąd F58 Deye — BMS Communication Fault</h1>
+    <p><strong>Błąd F58</strong> w hybrydach Deye oznacza <strong>BMS communication fault</strong> — utratę komunikacji między falownikiem a BMS baterii, przy włączonej opcji BMS_Err_Stop. Falownik przestaje wtedy współpracować z magazynem energii i często przechodzi w tryb awaryjny.</p>
+    <p>Kod pojawia się tylko wtedy, gdy opcja BMS_Err_Stop jest aktywna. Wyłączenie tej opcji ukrywa błąd, ale nie rozwiązuje problemu komunikacji — falownik przestaje otrzymywać limity ładowania/rozładowania z baterii.</p>
 
-  <h2>Jeśli komunikacja nadal nie działa</h2>
-  <p>Problem może leżeć po stronie płyty falownika (transceiver CAN/RS485, izolacja galwaniczna, zasilanie interfejsu) lub samego BMS. W FixVolt diagnozujemy obie strony i naprawiamy uszkodzone elementy zamiast wymieniać całe płyty.</p>
-  <p>Typowe miejsca awarii na płytach Deye: układy transceiver, elementy izolacji, zasilanie portu BMS, problemy z MCU (GD32) i pamięcią SPI Flash.</p>
+    <h2>Co sprawdzić najpierw</h2>
+    <div class="check-block">
+      <ul>
+        <li>Czy bateria (i master BMS) jest włączona i ma odpowiednie napięcie.</li>
+        <li>Kabel komunikacyjny — musi być wpięty w port <strong>BMS</strong> falownika, a nie w port Link.</li>
+        <li>Protokół baterii w ustawieniach falownika (musi dokładnie pasować do modelu BMS / baterii).</li>
+        <li>Przy kilku modułach baterii — adresy i ustawienia DIP switch mastera.</li>
+        <li>Czy w menu falownika (Li-BMS) pojawiają się aktualne dane: napięcie, SOC, temperatura, limity prądu.</li>
+        <li>Stan złączy RJ45 i ewentualne uszkodzenia pinów / korozja.</li>
+      </ul>
+    </div>
 
-  <h2>Jak pracujemy</h2>
-  <p>Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin. Po naprawie sprawdzamy stabilność komunikacji i poprawne limity z BMS.</p>
+    <h2>Jeśli komunikacja nadal nie działa</h2>
+    <p>Problem może leżeć po stronie płyty falownika (transceiver CAN/RS485, izolacja galwaniczna, zasilanie interfejsu) lub samego BMS. W FixVolt diagnozujemy obie strony i naprawiamy uszkodzone elementy zamiast wymieniać całe płyty.</p>
+    <p>Typowe miejsca awarii na płytach Deye: układy transceiver, elementy izolacji, zasilanie portu BMS, problemy z MCU (GD32) i pamięcią SPI Flash.</p>
 
-  <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com<br>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</p>
-  <p><a href="/naprawa-falownika-deye.html">Naprawa Deye</a> | <a href="/blad-f56-deye.html">Błąd F56</a> | <a href="/konfiguracja-ems.html">Konfiguracja EMS</a> | <a href="/">Strona główna</a></p>
+    <h2>Jak pracujemy</h2>
+    <p>Przyjmujemy urządzenia wysyłkowo z całej Polski. Diagnoza zwykle w 48 godzin. Po naprawie sprawdzamy stabilność komunikacji i poprawne limity z BMS.</p>
+
+    <div class="cta" id="kontakt">
+      <p>Telefon: <a href="tel:+48605697548">+48 605 697 548</a><br>E-mail: FixVoltWroc@gmail.com<br>Adres: ul. Sokolnicza 7 lok. 17, Wrocław</p>
+      <div class="actions">
+        <a href="mailto:FixVoltWroc@gmail.com?subject=Zgłoszenie%20F58%20BMS" class="btn">Wyślij zgłoszenie</a>
+        <a href="tel:+48605697548" class="btn btn-outline">Zadzwoń</a>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;">
+      <a href="/naprawa-falownika-deye.html">Naprawa Deye</a> |
+      <a href="/blad-f55-deye.html">F55</a> |
+      <a href="/blad-f56-deye.html">F56</a> |
+      <a href="/konfiguracja-ems.html">Konfiguracja EMS / Modbus RS485/CAN</a> |
+      <a href="/">Strona główna</a>
+    </p>
+  </main>
+
+  <footer>
+    <div class="container">FixVolt · Wrocław · Naprawa falowników i elektroniki mocy na poziomie komponentów · Wysyłka cała Polska</div>
+  </footer>
 </body>
 </html>
