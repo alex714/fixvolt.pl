@@ -8,6 +8,7 @@
   <meta name="description" content="Naprawa falowników i inwerterów fotowoltaicznych na poziomie komponentów. Deye, Sofar, Growatt, Solis, Huawei. Nie wymieniamy całych płyt — naprawiamy elementy. Odbiór we Wrocławiu i wysyłka z całej Polski." />
   <link rel="canonical" href="https://fixvolt.pl/" />
   <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="/style.css" />
   <meta property="og:title" content="Naprawa falowników i inwerterów | FixVolt" />
   <meta property="og:description" content="Serwis falowników na poziomie komponentów. Deye, Sofar, Growatt, Solis, Huawei. Wrocław + wysyłka cała Polska." />
   <meta property="og:url" content="https://fixvolt.pl/" />
@@ -36,89 +37,6 @@
     ]
   }
   </script>
-  <style>
-    :root {
-      --bg: #000000;
-      --surface: #0a0a0a;
-      --text: #ffffff;
-      --muted: #8a8a8a;
-      --accent: #ffffff;
-      --border: #1a1a1a;
-      --gold: #d4a017;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      font-weight: 400;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    header {
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-    }
-    .nav {
-      display: flex; justify-content: space-between; align-items: center;
-      height: 64px;
-    }
-    .brand { font-weight: 600; font-size: 1.1rem; letter-spacing: -0.3px; }
-    .brand span { color: var(--gold); }
-    .nav-links { display: flex; gap: 32px; font-size: 0.85rem; color: var(--muted); font-weight: 500; }
-    .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-block; padding: 10px 20px;
-      font-weight: 600; font-size: 0.85rem; background: var(--text); color: var(--bg);
-      border: none; cursor: pointer;
-    }
-    .btn-outline {
-      background: transparent; border: 1px solid var(--border); color: var(--text);
-    }
-    .hero { padding: 100px 0 80px; }
-    .badge {
-      font-size: 0.75rem; color: var(--gold); font-weight: 600;
-      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px;
-    }
-    h1 { font-size: 3rem; line-height: 1.05; margin-bottom: 20px; font-weight: 600; letter-spacing: -1px; max-width: 900px; }
-    .lead { color: var(--muted); max-width: 680px; margin-bottom: 36px; font-size: 1.05rem; font-weight: 400; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    section { padding: 80px 0; }
-    h2 { font-size: 1.75rem; margin-bottom: 12px; font-weight: 600; letter-spacing: -0.5px; }
-    .sub { color: var(--muted); margin-bottom: 40px; font-size: 0.95rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 24px; display: block;
-      transition: border-color 0.15s;
-    }
-    .card:hover { border-color: #333; }
-    .card h3 { font-size: 1rem; margin-bottom: 8px; font-weight: 600; }
-    .card p { color: var(--muted); font-size: 0.875rem; margin-bottom: 12px; line-height: 1.45; }
-    .card .tag { font-size: 0.75rem; color: var(--gold); font-weight: 600; letter-spacing: 0.5px; }
-    .inquiry {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 32px; margin-bottom: 24px;
-    }
-    .inquiry h2 { margin-bottom: 8px; }
-    .inquiry ol { margin: 16px 0 20px 20px; color: var(--muted); }
-    .inquiry ol li { margin-bottom: 8px; }
-    .contact {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 32px;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px;
-    }
-    footer { padding: 40px 0; color: var(--muted); font-size: 0.8rem; text-align: center; border-top: 1px solid var(--border); }
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      h1 { font-size: 2.1rem; }
-      .hero { padding: 72px 0 56px; }
-      .contact { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
 </head>
 <body>
   <header>
@@ -153,9 +71,10 @@
         <h2>Najczęstsze usterki</h2>
         <p class="sub">Wybierz temat, aby zobaczyć szczegóły.</p>
         <div class="grid">
-          <a href="/blad-f30-deye.html" class="card"><h3>Błąd F30 Deye</h3><p>AC_MainContactor_Fault — problem z głównym przekaźnikiem AC. Bardzo częsta usterka.</p><span class="tag">F30</span></a>
-          <a href="/naprawa-falownika-deye.html" class="card"><h3>Naprawa falownika Deye</h3><p>F56, F58, BMS communication i inne błędy hybryd.</p><span class="tag">Deye</span></a>
+          <a href="/blad-f55-deye.html" class="card"><h3>Błąd F55 Deye</h3><p>DC busbar voltage too high — zbyt wysokie napięcie na szynie DC / baterii lub PV.</p><span class="tag">F55</span></a>
           <a href="/blad-f56-deye.html" class="card"><h3>Błąd F56 Deye</h3><p>DC busbar voltage is too low — niskie napięcie na szynie DC / baterii.</p><span class="tag">F56</span></a>
+          <a href="/blad-f30-deye.html" class="card"><h3>Błąd F30 Deye</h3><p>AC_MainContactor_Fault — problem z głównym przekaźnikiem AC. Bardzo częsta usterka.</p><span class="tag">F30</span></a>
+          <a href="/naprawa-falownika-deye.html" class="card"><h3>Naprawa falownika Deye</h3><p>F55, F56, F58, BMS communication i inne błędy hybryd.</p><span class="tag">Deye</span></a>
           <a href="/blad-f58-bms.html" class="card"><h3>Błąd F58 / BMS communication</h3><p>Utrata komunikacji z baterią (CAN lub RS485).</p><span class="tag">BMS</span></a>
           <a href="/konfiguracja-ems.html" class="card"><h3>Konfiguracja EMS</h3><p>Deye, SRNE, Modbus RS485/CAN. Zdalnie cała Polska i dojazd we Wrocławiu.</p><span class="tag">EMS</span></a>
           <a href="/pompy-ciepla.html" class="card"><h3>Elektronika pomp ciepła</h3><p>Płyty sterowania i moduły mocy sprężarek inwerterowych.</p><span class="tag">Pompy ciepła</span></a>
@@ -169,45 +88,45 @@
       <div class="container">
         <h2>Realizacje</h2>
         <p class="sub">Przykłady płyt, które trafiają do nas. Lokalizujemy uszkodzone elementy i naprawiamy je zamiast wymieniać całe bloki.</p>
-        <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+        <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
           <div class="card" style="padding:0; overflow:hidden;">
-            <img src="/img/P1060430.JPG" alt="Płyta mocy falownika hybrydowego Deye — przekaźniki AC, kondensatory elektrolityczne, dławik" style="width:100%; height:200px; object-fit:cover; display:block;">
-            <div style="padding:16px;">
+            <img src="/img/P1060430.JPG" alt="Płyta mocy falownika hybrydowego Deye — przekaźniki AC, kondensatory elektrolityczne, dławik" style="width:100%; height:180px; object-fit:cover; display:block; border:none; margin:0;">
+            <div style="padding:12px 14px;">
               <h3 style="margin:0 0 4px;">Płyta mocy Deye</h3>
               <p style="margin:0; font-size:0.8rem;">Przekaźniki AC, duże kondensatory i okablowanie siłowe.</p>
             </div>
           </div>
           <div class="card" style="padding:0; overflow:hidden;">
-            <img src="/img/P1060439.JPG" alt="Płyta sterująca falownika Deye z MCU i układami peryferyjnymi" style="width:100%; height:200px; object-fit:cover; display:block;">
-            <div style="padding:16px;">
+            <img src="/img/P1060439.JPG" alt="Płyta sterująca falownika Deye z MCU i układami peryferyjnymi" style="width:100%; height:180px; object-fit:cover; display:block; border:none; margin:0;">
+            <div style="padding:12px 14px;">
               <h3 style="margin:0 0 4px;">Płyta sterująca (MCU)</h3>
               <p style="margin:0; font-size:0.8rem;">Mikrokontroler i układy peryferyjne.</p>
             </div>
           </div>
           <div class="card" style="padding:0; overflow:hidden;">
-            <img src="/img/P1060457.JPG" alt="Zbliżenie płyty sterującej Deye — elementy SMD, rezystory, kondensatory, układy scalone" style="width:100%; height:200px; object-fit:cover; display:block;">
-            <div style="padding:16px;">
+            <img src="/img/P1060457.JPG" alt="Zbliżenie płyty sterującej Deye — elementy SMD, rezystory, kondensatory, układy scalone" style="width:100%; height:180px; object-fit:cover; display:block; border:none; margin:0;">
+            <div style="padding:12px 14px;">
               <h3 style="margin:0 0 4px;">Sekcja sterowania SMD</h3>
               <p style="margin:0; font-size:0.8rem;">Elementy SMD i logika (nie płyta mocy).</p>
             </div>
           </div>
           <div class="card" style="padding:0; overflow:hidden;">
-            <img src="/img/P1060487.JPG" alt="Szczegóły komponentów na płycie falownika Deye — naprawa na poziomie elementów" style="width:100%; height:200px; object-fit:cover; display:block;">
-            <div style="padding:16px;">
+            <img src="/img/P1060487.JPG" alt="Szczegóły komponentów na płycie falownika Deye — naprawa na poziomie elementów" style="width:100%; height:180px; object-fit:cover; display:block; border:none; margin:0;">
+            <div style="padding:12px 14px;">
               <h3 style="margin:0 0 4px;">Poziom komponentów</h3>
               <p style="margin:0; font-size:0.8rem;">Naprawa konkretnych elementów zamiast całej płyty.</p>
             </div>
           </div>
           <div class="card" style="padding:0; overflow:hidden;">
-            <img src="/img/P1060577.JPG" alt="Płyta BMS / komunikacyjna falownika Deye — interfejsy CAN i RS485" style="width:100%; height:200px; object-fit:cover; display:block;">
-            <div style="padding:16px;">
+            <img src="/img/P1060577.JPG" alt="Płyta BMS / komunikacyjna falownika Deye — interfejsy CAN i RS485" style="width:100%; height:180px; object-fit:cover; display:block; border:none; margin:0;">
+            <div style="padding:12px 14px;">
               <h3 style="margin:0 0 4px;">BMS / komunikacja</h3>
               <p style="margin:0; font-size:0.8rem;">Interfejsy CAN/RS485 i zasilanie.</p>
             </div>
           </div>
           <div class="card" style="padding:0; overflow:hidden;">
-            <img src="/img/P1060614.JPG" alt="Diagnostyka płyty falownika Deye — pomiary i lokalizacja uszkodzeń" style="width:100%; height:200px; object-fit:cover; display:block;">
-            <div style="padding:16px;">
+            <img src="/img/P1060614.JPG" alt="Diagnostyka płyty falownika Deye — pomiary i lokalizacja uszkodzeń" style="width:100%; height:180px; object-fit:cover; display:block; border:none; margin:0;">
+            <div style="padding:12px 14px;">
               <h3 style="margin:0 0 4px;">Diagnostyka</h3>
               <p style="margin:0; font-size:0.8rem;">Pomiary i lokalizacja uszkodzeń.</p>
             </div>
@@ -223,11 +142,11 @@
           <p class="sub" style="margin-bottom:0;">Przygotuj poniższe informacje i wyślij je e-mailem lub zadzwoń. Diagnoza zwykle w 48h.</p>
           <ol>
             <li>Marka i model urządzenia (np. Deye SUN-5K-SG04LP1)</li>
-            <li>Kod błędu (np. F30, F56, F58, BMS communication, ISO)</li>
+            <li>Kod błędu (np. F30, F55, F56, F58, BMS communication, ISO)</li>
             <li>Krótki opis objawów</li>
             <li>Zdjęcia tabliczki znamionowej i płytki (jeśli możliwe)</li>
           </ol>
-          <p style="margin-top:14px;color:var(--muted);font-size:0.875rem;">Typowa diagnostyka: od 300 zł (zaliczana w koszt naprawy). Naprawa typowych błędów zwykle 800–2800 zł w zależności od zakresu.</p>
+          <p style="margin-top:10px;color:var(--muted);font-size:0.85rem;">Typowa diagnostyka: od 300 zł (zaliczana w koszt naprawy). Naprawa typowych błędów zwykle 800–2800 zł w zależności od zakresu.</p>
           <div class="actions">
             <a href="mailto:FixVoltWroc@gmail.com?subject=Zgłoszenie%20naprawy&body=Marka%20i%20model:%0AKod%20błędu:%0AOpis%20objaw%C3%B3w:%0A" class="btn">Wyślij zgłoszenie e-mailem</a>
             <a href="tel:+48605697548" class="btn btn-outline">Zadzwoń: +48 605 697 548</a>
@@ -237,7 +156,7 @@
         <div class="contact" id="kontakt">
           <div>
             <h2>Kontakt</h2>
-            <p style="margin-top: 8px; line-height: 1.7;"><strong>+48 605 697 548</strong><br>FixVoltWroc@gmail.com<br>ul. Sokolnicza 7 lok. 17, 53-611 Wrocław</p>
+            <p style="margin-top: 6px; line-height: 1.6;"><strong>+48 605 697 548</strong><br>FixVoltWroc@gmail.com<br>ul. Sokolnicza 7 lok. 17, 53-611 Wrocław</p>
           </div>
           <div class="actions">
             <a href="tel:+48605697548" class="btn">Zadzwoń</a>
